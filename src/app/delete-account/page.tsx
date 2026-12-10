@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Delete Your Account",
-  description: "How to delete your Manke account and synced data.",
+  description: "How to delete your Agila account and synced data.",
 };
 
 export default function DeleteAccountPage() {
@@ -12,18 +12,18 @@ export default function DeleteAccountPage() {
     <LegalPageLayout
       active="delete-account"
       title="Delete Your Account"
-      subtitle="Permanently remove your Manke account and cloud data anytime."
-      lastUpdated="November 26, 2026"
+      subtitle="Permanently remove your Agila account and cloud data anytime."
+      lastUpdated="December 10, 2026"
     >
       <p className="font-semibold text-[#0F172A]">
-        You can delete your Manke account directly inside the app in just a few
+        You can delete your Agila account directly inside the app in just a few
         taps — deletion takes effect immediately.
       </p>
 
       <p>
-        Open Manke, sign in to your account, and go to{" "}
+        Open Agila, sign in to your account, and go to{" "}
         <strong className="font-semibold text-[#0F172A]">
-          Settings → Delete Account
+          Home → ⚙️ Settings → Delete Account
         </strong>
         . Choose{" "}
         <strong className="font-semibold text-[#0F172A]">
@@ -38,24 +38,23 @@ export default function DeleteAccountPage() {
 
       <p>
         Deleting your account permanently removes your email login and all
-        cloud-synced budgets, transactions, bills, calendar events, and tasks.
-        If you have an active subscription, remember to cancel it separately in
-        your Apple App Store or Google Play subscription settings.
+        cloud-synced accounts, savings goals, loans, budgets, transactions,
+        recurring bills, calendar events, and tasks. If you have an active Agila
+        VIP subscription, remember to cancel it separately in your Apple App
+        Store or Google Play subscription settings.
       </p>
 
-      {SUPPORT_EMAIL ? (
-        <p>
-          No longer have the app installed? Email{" "}
-          <a
-            href={`mailto:${SUPPORT_EMAIL}?subject=Delete%20my%20Manke%20account`}
-            className="font-medium text-[#1D6BF3] underline"
-          >
-            {SUPPORT_EMAIL}
-          </a>{" "}
-          from your Manke account email with the subject &ldquo;Delete my Manke
-          account&rdquo; and we will delete it within 7 days.
-        </p>
-      ) : null}
+      <p>
+        No longer have the app installed? Email{" "}
+        <a
+          href={`mailto:${SUPPORT_EMAIL}?subject=Delete%20my%20Agila%20account`}
+          className="font-medium text-[#16A34A] underline transition hover:text-[#15803D]"
+        >
+          {SUPPORT_EMAIL}
+        </a>{" "}
+        from your Agila account email with the subject &ldquo;Delete my Agila
+        account&rdquo; and we will delete it within 7 days.
+      </p>
     </LegalPageLayout>
   );
 }

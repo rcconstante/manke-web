@@ -12,6 +12,7 @@ export type PrototypeScreenId =
   | "home"
   | "calendar"
   | "budget"
+  | "account-detail"
   | "tasks"
   | "settings"
   | "notifications"
@@ -43,8 +44,8 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   onboarding: {
     id: "onboarding",
     badge: "Onboarding",
-    title: "Welcome to Manke",
-    note: "Offline-first entry with zero forced account wall. Tap Get Started to enter the live dashboard.",
+    title: "Welcome to Agila",
+    note: "Offline-first entry with zero forced account wall. Tap Get Started to enter the live Agila dashboard.",
     isModal: false,
     defaultBack: "home",
   },
@@ -52,7 +53,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "home",
     badge: "Tab 1 · Home",
     title: "Home Dashboard",
-    note: "Tap the top-left avatar for Settings, top-right bell for Notifications, Budget card, View Calendar, Upcoming Bills, or Pending Tasks.",
+    note: "Greeting header ('Hello, Emma'), top-right Notifications bell & Settings ⚙️ gear, Total Savings, Budget card, Today's Schedule, Upcoming Bills, and Pending Tasks.",
     isModal: false,
     defaultBack: "home",
   },
@@ -60,17 +61,25 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "calendar",
     badge: "Tab 2 · Calendar",
     title: "Calendar & Schedule",
-    note: "Toggle between Month and Week views at the top, or tap the blue + button to open the New Event sheet.",
+    note: "Toggle between Month and Week views at the top, or tap the green + button to open the New Event sheet.",
     isModal: false,
     defaultBack: "home",
   },
   budget: {
     id: "budget",
     badge: "Tab 3 · Finance",
-    title: "Finance, Bills & Transactions",
-    note: "Home-style gradient hero card with Bills and Transactions tabs (By Category lives inside Transactions). Tap any bill row for Bill Detail or tap Reports & Insights.",
+    title: "Finance · Savings, Bills & Transactions",
+    note: "Switch between Savings & Accounts (Net worth, Cash, and My accounts grouped by E-wallets, Banks, Loans, Insurance, Assets, Receivables & Payables), Bills, and Transactions (Daily/Weekly/Monthly Budget, Income/Expense/Transfer & By Category). Tap any account row to open Account Detail.",
     isModal: false,
     defaultBack: "home",
+  },
+  "account-detail": {
+    id: "account-detail",
+    badge: "Finance Sheet",
+    title: "Account Detail",
+    note: "Opened by tapping any account in Finance → Savings. View live balance, activity history, and Transfer / Edit / Delete quick actions. Tap ✕ or backdrop to dismiss.",
+    isModal: true,
+    defaultBack: "budget",
   },
   tasks: {
     id: "tasks",
@@ -82,9 +91,9 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   },
   settings: {
     id: "settings",
-    badge: "Tab 5 · Settings",
+    badge: "Top-Right ⚙️ · Settings",
     title: "Settings Menu",
-    note: "Clean 7-row menu with crisp Hugeicons. Tap Account, Appearance & Themes, Preferences, Widget, Data & Backup, Language, or About Manke.",
+    note: "Opened from the top-right ⚙️ gear next to the notification bell on Home (with a top-left back arrow to return Home). Manage Account, Appearance, Color Theme, Widgets, Currency, Notifications, Security, Backup & Export, Subscription, and About Agila.",
     isModal: false,
     defaultBack: "home",
   },
@@ -92,7 +101,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "notifications",
     badge: "Home Modal",
     title: "Notifications",
-    note: "Shows bill due reminders and today's classes. Tap an alert to jump straight to it, or tap ✕ to return.",
+    note: "Shows bill due reminders and today's scheduled events. Tap an alert to jump straight to it, or tap ✕ to return.",
     isModal: true,
     defaultBack: "home",
   },
@@ -106,25 +115,25 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   },
   "add-bill": {
     id: "add-bill",
-    badge: "Budget Sheet",
+    badge: "Finance Sheet",
     title: "Add Recurring Bill Form",
-    note: "Create or edit recurring bills with due dates, monthly/weekly/yearly cadence, and advance reminders. Tap ✕ or backdrop to close.",
+    note: "Create or edit recurring bills with due dates, monthly/weekly/yearly cadence, category icons, and advance reminders. Tap ✕ or backdrop to close.",
     isModal: true,
     defaultBack: "budget",
   },
   "add-transaction": {
     id: "add-transaction",
-    badge: "Budget Sheet",
+    badge: "Finance Sheet",
     title: "Add Transaction Form",
-    note: "Log Expense or Income in seconds with category chips, date picker, and optional notes. Tap ✕ or backdrop to close.",
+    note: "Log Expense or Income in seconds with Cash & bank/e-wallet account chips, category chips, date picker, and optional notes. Tap ✕ or backdrop to close.",
     isModal: true,
     defaultBack: "budget",
   },
   "bill-detail": {
     id: "bill-detail",
-    badge: "Budget Modal",
+    badge: "Finance Modal",
     title: "Bill Detail & Payment Sync",
-    note: "Tap Mark Paid / Mark Unpaid to toggle payment state live (synced straight to Budget), edit with the pencil, or tap ✕ to return.",
+    note: "Tap Mark Paid / Mark Unpaid to toggle payment state live (synced straight to Finance), edit with the pencil, or tap ✕ to return.",
     isModal: true,
     defaultBack: "budget",
   },
@@ -138,7 +147,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   },
   reports: {
     id: "reports",
-    badge: "Budget Modal",
+    badge: "Finance Modal",
     title: "Reports & Insights",
     note: "6-month cash flow, savings rate, category breakdown, and bills summary. Tap the lower cards to scroll between top and bottom views.",
     isModal: true,
@@ -148,7 +157,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "account",
     badge: "Settings Sub-Screen",
     title: "Account & Cloud Sync",
-    note: "Manage profile, Manke VIP, promo code, and optional Cloud Backup & Sync. Tap Cloud Backup or Log In to open Sign In.",
+    note: "Manage profile, Agila VIP, promo code, and optional Cloud Backup & Sync. Tap Cloud Backup or Log In to open Sign In.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -156,7 +165,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "appearance",
     badge: "Settings Sub-Screen",
     title: "Preferences",
-    note: "Currency (32+ currencies), monthly budget limit, and local notification & reminder switches. Tap < to go back.",
+    note: "Currency selector (32+ currencies), budget period & cap, and local notification & reminder switches. Tap < to go back.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -164,7 +173,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "themes",
     badge: "Settings Sheet",
     title: "Appearance & Themes",
-    note: "System / Light / Dark mode plus 5 accent color palettes all in one sheet. Tap Light, Dark, or Emerald Teal to preview live.",
+    note: "System / Light / Dark mode plus curated Agila Green & accent color palettes. Tap Light, Dark, or Accent to preview live.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -172,7 +181,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "widgets",
     badge: "Settings Modal",
     title: "Home Screen Widget Studio",
-    note: "Live previews of Budget, Upcoming Bills, and Pending Tasks widgets synced from local data. Tap < to return to Settings.",
+    note: "Live light-style theme-colored previews of Budget, Upcoming Bills, Calendar, and Pending Tasks Home Screen widgets synced from local data. Tap < to return to Settings.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -180,7 +189,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "data-backup",
     badge: "Settings Sub-Screen",
     title: "Data & Backup",
-    note: "Optional Cloud Backup & Sync, JSON export/import, reset demo data, and clear local workspace. Tap Cloud Backup to open Sign In.",
+    note: "Optional Cloud Backup & Sync, JSON/CSV export & restore, reset demo data, and clear local workspace. Tap Cloud Backup to open Sign In.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -195,7 +204,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   about: {
     id: "about",
     badge: "Settings Sub-Screen",
-    title: "About Manke",
+    title: "About Agila",
     note: "App version 1.0.0, website, Terms of Service, Privacy Policy, Open Source License, and store rating links. Tap < to go back.",
     isModal: true,
     defaultBack: "settings",
@@ -204,7 +213,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "signin",
     badge: "Cloud Sync Auth",
     title: "Sign In to Cloud Sync",
-    note: "Optional email & password authentication for backing up and syncing Manke data across devices. Tap < to return.",
+    note: "Optional email & password authentication for backing up and syncing Agila data across devices. Tap < to return.",
     isModal: true,
     defaultBack: "account",
   },
@@ -216,16 +225,17 @@ const QUICK_JUMP_MAIN: { id: PrototypeScreenId; label: string }[] = [
   { id: "calendar", label: "Calendar" },
   { id: "budget", label: "Finance" },
   { id: "tasks", label: "Tasks" },
-  { id: "settings", label: "Settings" },
+  { id: "settings", label: "Settings ⚙️" },
 ];
 
 const QUICK_JUMP_MODALS: { id: PrototypeScreenId; label: string }[] = [
   { id: "notifications", label: "Notifications" },
   { id: "add-event", label: "New Event Form" },
-  { id: "add-bill", label: "Add Bill Form" },
+  { id: "account-detail", label: "Account Detail" },
   { id: "add-transaction", label: "Add Transaction Form" },
-  { id: "add-task", label: "New Task Form" },
   { id: "bill-detail", label: "Bill Detail" },
+  { id: "add-bill", label: "Add Bill Form" },
+  { id: "add-task", label: "New Task Form" },
   { id: "reports", label: "Reports & Insights" },
 ];
 
@@ -236,7 +246,7 @@ const QUICK_JUMP_SETTINGS: { id: PrototypeScreenId; label: string }[] = [
   { id: "widgets", label: "Widget Studio" },
   { id: "data-backup", label: "Data & Backup" },
   { id: "language", label: "Language" },
-  { id: "about", label: "About Manke" },
+  { id: "about", label: "About Agila" },
   { id: "signin", label: "Sign In" },
 ];
 
@@ -256,12 +266,12 @@ export function InteractivePhonePrototype({
   // Interactive per-screen real capture states
   const [calendarView, setCalendarView] = useState<"week" | "month">("week");
   const [budgetTab, setBudgetTab] = useState<
-    "bills" | "transactions" | "categories"
-  >("bills");
+    "savings" | "bills" | "transactions" | "categories"
+  >("savings");
   const [billPaid, setBillPaid] = useState(false);
   const [taskStep, setTaskStep] = useState<0 | 1 | 2>(0);
   const [reportsBottom, setReportsBottom] = useState(false);
-  const [themeAccent, setThemeAccent] = useState<"blue" | "teal">("blue");
+  const [themeAccent, setThemeAccent] = useState<"green" | "accent">("green");
   const [lastFeedback, setLastFeedback] = useState<string>(
     "Tap directly inside the phone screen or use Quick Jump."
   );
@@ -295,7 +305,7 @@ export function InteractivePhonePrototype({
 
   const quickJump = (target: PrototypeScreenId) => {
     const targetMeta = SCREEN_META[target];
-    if (targetMeta.isModal) {
+    if (targetMeta.isModal || target === "settings") {
       setHistory([targetMeta.defaultBack]);
     } else {
       setHistory([]);
@@ -304,7 +314,7 @@ export function InteractivePhonePrototype({
     setLastFeedback(`Jumped to ${targetMeta.title}`);
   };
 
-  // Resolve exact real WebP capture + topBg for current state (zero mocked UI!)
+  // Resolve exact real WebP capture + topBg for current state
   const capture: RealScreenCapture = useMemo(() => {
     const isDark = appearance === "dark";
 
@@ -313,7 +323,7 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/00-onboarding.webp",
           label: "Welcome",
-          topBg: "#3B80DC",
+          topBg: "#02632D",
           darkStatusBar: true,
         };
       case "home":
@@ -321,100 +331,114 @@ export function InteractivePhonePrototype({
           ? {
               src: "/playground/01-home-dark.webp",
               label: "Home · Dark",
-              topBg: "#13203A",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
               src: "/playground/01-home-light.webp",
               label: "Home · Light",
-              topBg: "#DCEBFF",
+              topBg: "#DCF5E5",
             };
       case "calendar":
         if (calendarView === "month") {
           return {
             src: "/playground/02-calendar-month.webp",
             label: "Calendar · Month",
-            topBg: "#DCEBFF",
+            topBg: "#DCF5E5",
           };
         }
         return isDark
           ? {
               src: "/playground/02-calendar-dark.webp",
               label: "Calendar · Dark",
-              topBg: "#13203A",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
               src: "/playground/02-calendar-week.webp",
               label: "Calendar · Week",
-              topBg: "#DCEBFF",
+              topBg: "#DCF5E5",
             };
       case "budget":
         if (budgetTab === "transactions") {
           return {
             src: "/playground/03-budget-transactions.webp",
             label: "Finance · Transactions",
-            topBg: "#DCEBFF",
+            topBg: "#DCF5E5",
           };
         }
         if (budgetTab === "categories") {
           return {
             src: "/playground/03-budget-categories.webp",
             label: "Finance · Categories",
-            topBg: "#DCEBFF",
+            topBg: "#DCF5E5",
+          };
+        }
+        if (budgetTab === "bills") {
+          return {
+            src: "/playground/03-budget-bills.webp",
+            label: "Finance · Bills",
+            topBg: "#DCF5E5",
           };
         }
         return isDark
           ? {
               src: "/playground/03-budget-dark.webp",
               label: "Finance · Dark",
-              topBg: "#13203A",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
-              src: "/playground/03-budget-bills.webp",
-              label: "Finance · Bills",
-              topBg: "#DCEBFF",
+              src: "/playground/03-finance-savings.webp",
+              label: "Finance · Savings & Accounts",
+              topBg: "#DCF5E5",
             };
+      case "account-detail":
+        return {
+          src: "/playground/03-account-detail.webp",
+          label: "Account Detail",
+          topBg: "#6B7E72",
+          darkStatusBar: true,
+        };
       case "tasks":
         if (taskStep === 1) {
           return {
             src: "/playground/05-tasks-tick1.webp",
             label: "Tasks · 1st Ticked",
-            topBg: "#DCEBFF",
+            topBg: "#DCF5E5",
           };
         }
         if (taskStep === 2) {
           return {
             src: "/playground/05-tasks-progress.webp",
             label: "Tasks · 25%+ Progress",
-            topBg: "#DCEBFF",
+            topBg: "#DCF5E5",
           };
         }
         return isDark
           ? {
               src: "/playground/05-tasks-dark.webp",
               label: "Tasks · Dark",
-              topBg: "#13203A",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
               src: "/playground/05-tasks-light.webp",
               label: "Tasks · 0%",
-              topBg: "#DCEBFF",
+              topBg: "#DCF5E5",
             };
       case "settings":
         return isDark
           ? {
               src: "/playground/07-settings-dark.webp",
               label: "Settings · Dark",
-              topBg: "#13203A",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
               src: "/playground/07-settings-light.webp",
               label: "Settings · Light",
-              topBg: "#DCEBFF",
+              topBg: "#DCF5E5",
             };
       case "notifications":
         return {
@@ -426,21 +450,21 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/15-add-event.webp",
           label: "New Event Form",
-          topBg: "#7E839B",
+          topBg: "#6B7E72",
           darkStatusBar: true,
         };
       case "add-bill":
         return {
           src: "/playground/16-add-bill.webp",
           label: "Add Recurring Bill",
-          topBg: "#86879B",
+          topBg: "#6B7E72",
           darkStatusBar: true,
         };
       case "add-transaction":
         return {
           src: "/playground/03-budget-add.webp",
           label: "Add Transaction",
-          topBg: "#7E839B",
+          topBg: "#6B7E72",
           darkStatusBar: true,
         };
       case "bill-detail":
@@ -459,7 +483,7 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/17-add-task.webp",
           label: "New Task Form",
-          topBg: "#7E839B",
+          topBg: "#6B7E72",
           darkStatusBar: true,
         };
       case "reports":
@@ -483,7 +507,7 @@ export function InteractivePhonePrototype({
       case "appearance":
         return {
           src: "/playground/09-appearance.webp",
-          label: "Appearance",
+          label: "Preferences",
           topBg: "#FFFFFF",
         };
       case "themes":
@@ -491,21 +515,21 @@ export function InteractivePhonePrototype({
           return {
             src: "/playground/10-themes-light.webp",
             label: "Themes · Light",
-            topBg: "#7E839B",
+            topBg: "#6B7E72",
             darkStatusBar: true,
           };
         }
-        return themeAccent === "teal"
+        return themeAccent === "accent"
           ? {
               src: "/playground/10-themes-accent.webp",
-              label: "Themes · Dark Emerald Teal",
-              topBg: "#131D2A",
+              label: "Themes · Dark Accent",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             }
           : {
               src: "/playground/10-themes-dark.webp",
-              label: "Themes · Dark Blue",
-              topBg: "#151934",
+              label: "Themes · Dark Agila Green",
+              topBg: "#0F2A1A",
               darkStatusBar: true,
             };
       case "widgets":
@@ -524,20 +548,20 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/18-language.webp",
           label: "Language",
-          topBg: "#7E839B",
+          topBg: "#6B7E72",
           darkStatusBar: true,
         };
       case "about":
         return {
           src: "/playground/19-about.webp",
-          label: "About Manke",
+          label: "About Agila",
           topBg: "#FFFFFF",
         };
       case "signin":
         return {
           src: "/playground/13-signin.webp",
           label: "Cloud Sync Sign In",
-          topBg: "#B1D0FA",
+          topBg: "#DCF5E5",
         };
     }
   }, [
@@ -553,51 +577,43 @@ export function InteractivePhonePrototype({
 
   // Build exact clickable touch hotspots for the active real screen
   const hotspots: PhoneHotspot[] = useMemo(() => {
+    // Updated Agila 4-tab bottom navigation bar: Home, Calendar, Finance, Tasks
     const bottomNavTabs: PhoneHotspot[] = [
       {
         id: "tab-home",
         left: 0,
         top: 91.5,
-        width: 20,
+        width: 25,
         height: 8.5,
         label: "Home Tab",
         onClick: () => navigateTab("home", "Switched to Home tab"),
       },
       {
         id: "tab-calendar",
-        left: 20,
+        left: 25,
         top: 91.5,
-        width: 20,
+        width: 25,
         height: 8.5,
         label: "Calendar Tab",
         onClick: () => navigateTab("calendar", "Switched to Calendar tab"),
       },
       {
         id: "tab-budget",
-        left: 40,
+        left: 50,
         top: 91.5,
-        width: 20,
+        width: 25,
         height: 8.5,
         label: "Finance Tab",
         onClick: () => navigateTab("budget", "Switched to Finance tab"),
       },
       {
         id: "tab-tasks",
-        left: 60,
+        left: 75,
         top: 91.5,
-        width: 20,
+        width: 25,
         height: 8.5,
         label: "Tasks Tab",
         onClick: () => navigateTab("tasks", "Switched to Tasks tab"),
-      },
-      {
-        id: "tab-settings",
-        left: 80,
-        top: 91.5,
-        width: 20,
-        height: 8.5,
-        label: "Settings Tab",
-        onClick: () => navigateTab("settings", "Switched to Settings tab"),
       },
     ];
 
@@ -619,62 +635,76 @@ export function InteractivePhonePrototype({
       case "home":
         return [
           {
-            id: "home-avatar",
-            left: 3,
-            top: 1,
-            width: 35,
-            height: 8,
-            label: "Profile Avatar → Settings",
-            onClick: () =>
-              navigateTab("settings", "Opened Settings from header avatar"),
-          },
-          {
             id: "home-bell",
-            left: 82,
+            left: 74,
             top: 1,
-            width: 15,
-            height: 8,
+            width: 12,
+            height: 7.5,
             label: "Notifications",
             onClick: () =>
               openModal("notifications", "Opened Notifications modal"),
           },
           {
+            id: "home-settings-gear",
+            left: 86,
+            top: 1,
+            width: 12,
+            height: 7.5,
+            label: "Settings ⚙️",
+            onClick: () =>
+              openModal("settings", "Opened Settings from top-right gear"),
+          },
+          {
+            id: "home-savings-card",
+            left: 4,
+            top: 9,
+            width: 92,
+            height: 11,
+            label: "Total Savings → Finance (Savings)",
+            onClick: () => {
+              setBudgetTab("savings");
+              navigateTab("budget", "Opened Finance → Savings & Accounts");
+            },
+          },
+          {
             id: "home-budget-card",
             left: 4,
-            top: 9.5,
+            top: 21,
             width: 92,
-            height: 19,
-            label: "Budget Card → Budget Tab",
-            onClick: () =>
-              navigateTab("budget", "Opened Budget from Home hero card"),
+            height: 15,
+            label: "Budget Card → Finance (Transactions)",
+            onClick: () => {
+              setBudgetTab("transactions");
+              navigateTab("budget", "Opened Finance → Transactions from Home");
+            },
           },
           {
             id: "home-view-calendar",
-            left: 64,
-            top: 29.5,
-            width: 33,
+            left: 68,
+            top: 37,
+            width: 28,
             height: 4.5,
-            label: "View Calendar →",
+            label: "Calendar →",
             onClick: () =>
               navigateTab("calendar", "Opened Calendar from Today's Schedule"),
           },
           {
             id: "home-bills-see-all",
-            left: 78,
-            top: 58.5,
-            width: 18,
+            left: 76,
+            top: 61,
+            width: 20,
             height: 4.5,
             label: "Upcoming Bills → See All",
             onClick: () => {
               setBudgetTab("bills");
-              navigateTab("budget", "Opened Budget → Bills");
+              navigateTab("budget", "Opened Finance → Bills");
             },
           },
           {
             id: "home-tasks-link",
-            left: 80,
+            left: 78,
             top: 83.5,
-            width: 16,
+            width: 18,
             height: 4.5,
             label: "Pending Tasks →",
             onClick: () =>
@@ -726,74 +756,117 @@ export function InteractivePhonePrototype({
         const budgetSpots: PhoneHotspot[] = [
           {
             id: "budget-reports",
-            left: 48,
-            top: 6.5,
-            width: 40,
-            height: 5.5,
+            left: 70,
+            top: 1,
+            width: 26,
+            height: 6,
             label: "Reports & Insights",
             onClick: () =>
               openModal("reports", "Opened Reports & Insights modal"),
           },
           {
+            id: "budget-seg-savings",
+            left: 4,
+            top: 7.5,
+            width: 31,
+            height: 5.5,
+            label: "Savings & Accounts",
+            onClick: () => {
+              setBudgetTab("savings");
+              setLastFeedback("Switched Finance to Savings & Accounts");
+            },
+          },
+          {
             id: "budget-seg-bills",
-            left: 5,
-            top: 43,
-            width: 45,
-            height: 6,
+            left: 35,
+            top: 7.5,
+            width: 30,
+            height: 5.5,
             label: "Bills",
             onClick: () => {
               setBudgetTab("bills");
-              setLastFeedback("Switched Budget to Bills");
+              setLastFeedback("Switched Finance to Bills");
             },
           },
           {
             id: "budget-seg-tx",
-            left: 50,
-            top: 43,
-            width: 45,
-            height: 6,
+            left: 65,
+            top: 7.5,
+            width: 31,
+            height: 5.5,
             label: "Transactions",
             onClick: () => {
               setBudgetTab("transactions");
-              setLastFeedback("Switched Budget to Transactions");
+              setLastFeedback("Switched Finance to Transactions");
             },
           },
         ];
 
-        if (budgetTab === "bills") {
+        if (budgetTab === "savings") {
           budgetSpots.push({
-            id: "budget-bill-rows",
+            id: "budget-account-rows",
             left: 4,
-            top: 56,
+            top: 38,
             width: 92,
-            height: 33,
-            label: "Open Bill Detail",
-            onClick: () => openModal("bill-detail", "Opened Bill Detail modal"),
+            height: 48,
+            label: "Tap Account → Account Detail",
+            onClick: () =>
+              openModal("account-detail", "Opened Account Detail sheet"),
           });
+        } else if (budgetTab === "bills") {
+          budgetSpots.push(
+            {
+              id: "budget-bill-rows",
+              left: 4,
+              top: 28,
+              width: 92,
+              height: 50,
+              label: "Open Bill Detail",
+              onClick: () =>
+                openModal("bill-detail", "Opened Bill Detail modal"),
+            },
+            {
+              id: "budget-add-bill-fab",
+              left: 79,
+              top: 80,
+              width: 16,
+              height: 9,
+              label: "+ Add Recurring Bill",
+              onClick: () =>
+                openModal("add-bill", "Opened Add Recurring Bill sheet"),
+            }
+          );
         } else {
           budgetSpots.push(
             {
-              id: "budget-tx-all",
-              left: 5,
-              top: 50.5,
-              width: 55,
-              height: 4.5,
-              label: "All / Income / Expenses",
-              onClick: () => {
-                setBudgetTab("transactions");
-                setLastFeedback("Showing Transactions list");
-              },
+              id: "budget-action-tiles",
+              left: 4,
+              top: 44,
+              width: 92,
+              height: 9,
+              label: "Income / Expense / Transfer → Add Transaction",
+              onClick: () =>
+                openModal("add-transaction", "Opened Add Transaction sheet"),
             },
             {
-              id: "budget-tx-cat",
-              left: 62,
-              top: 50.5,
-              width: 33,
-              height: 4.5,
-              label: "By Category",
+              id: "budget-toggle-categories",
+              left: 4,
+              top: 76,
+              width: 72,
+              height: 12,
+              label:
+                budgetTab === "categories"
+                  ? "Show Transactions List"
+                  : "Show Spending by Category",
               onClick: () => {
-                setBudgetTab("categories");
-                setLastFeedback("Showing Spending by Category");
+                const next =
+                  budgetTab === "categories" ? "transactions" : "categories";
+                setBudgetTab(next);
+                setLastFeedback(
+                  next === "categories"
+                    ? "Showing Spending by Category"
+                    : "Showing Transactions list"
+                );
               },
             },
             {
@@ -811,6 +884,42 @@ export function InteractivePhonePrototype({
 
         return [...budgetSpots, ...bottomNavTabs];
       }
+
+      case "account-detail":
+        return [
+          {
+            id: "account-detail-backdrop",
+            left: 0,
+            top: 0,
+            width: 100,
+            height: 14,
+            label: "Dismiss Account Detail",
+            subtle: true,
+            onClick: () => goBack("Closed Account Detail"),
+          },
+          {
+            id: "account-detail-close",
+            left: 84,
+            top: 15.5,
+            width: 13,
+            height: 6,
+            label: "Close Account Detail",
+            onClick: () => goBack("Closed Account Detail"),
+          },
+          {
+            id: "account-detail-transfer",
+            left: 5,
+            top: 41,
+            width: 30,
+            height: 9,
+            label: "Transfer / Log Activity",
+            onClick: () =>
+              openModal(
+                "add-transaction",
+                "Opened Add Transaction from Account Detail"
+              ),
+          },
+        ];
 
       case "bill-detail":
         return [
@@ -830,10 +939,10 @@ export function InteractivePhonePrototype({
             top: 1.5,
             width: 12,
             height: 6,
-            label: "Close → Budget (Bills)",
+            label: "Close → Finance (Bills)",
             onClick: () => {
               setBudgetTab("bills");
-              navigateTab("budget", "Closed Bill Detail → Budget (Bills)");
+              navigateTab("budget", "Closed Bill Detail → Finance (Bills)");
             },
           },
           {
@@ -842,13 +951,13 @@ export function InteractivePhonePrototype({
             top: 29,
             width: billPaid ? 29 : 26,
             height: 6.5,
-            label: billPaid ? "Mark Unpaid" : "Mark Paid (syncs to Budget)",
+            label: billPaid ? "Mark Unpaid" : "Mark Paid (syncs to Finance)",
             onClick: () => {
               setBillPaid((prev) => {
                 const next = !prev;
                 setLastFeedback(
                   next
-                    ? "Marked bill Paid — synced to Budget"
+                    ? "Marked bill Paid — synced to Finance"
                     : "Reverted bill to Upcoming (Unpaid)"
                 );
                 return next;
@@ -898,22 +1007,30 @@ export function InteractivePhonePrototype({
         ];
 
       case "settings": {
-        const rows: { id: PrototypeScreenId; label: string }[] = [
-          { id: "account", label: "Account" },
-          { id: "themes", label: "Appearance & Themes" },
-          { id: "appearance", label: "Preferences" },
-          { id: "widgets", label: "Widget Studio" },
-          { id: "data-backup", label: "Data & Backup" },
-          { id: "language", label: "Language" },
-          { id: "about", label: "About Manke" },
+        const rows: { id: PrototypeScreenId; label: string; top: number; height: number }[] = [
+          { id: "account", label: "Account", top: 8.5, height: 11 },
+          { id: "themes", label: "Appearance & Color Theme", top: 21, height: 13 },
+          { id: "widgets", label: "Widgets", top: 34.5, height: 7 },
+          { id: "appearance", label: "Currency & Notifications", top: 43, height: 13.5 },
+          { id: "data-backup", label: "Security & Backup", top: 58, height: 13.5 },
+          { id: "about", label: "About Agila", top: 73, height: 16 },
         ];
         return [
-          ...rows.map((row, idx) => ({
+          {
+            id: "settings-back-home",
+            left: 4,
+            top: 1.5,
+            width: 13,
+            height: 6.5,
+            label: "Back to Home",
+            onClick: () => navigateTab("home", "Returned to Home from Settings"),
+          },
+          ...rows.map((row) => ({
             id: `settings-row-${row.id}`,
             left: 5,
-            top: Number((7.5 + idx * 9.4).toFixed(1)),
+            top: row.top,
             width: 90,
-            height: 9.2,
+            height: row.height,
             label: `Settings → ${row.label}`,
             onClick: () =>
               openModal(row.id, `Opened Settings → ${row.label}`),
@@ -1089,9 +1206,9 @@ export function InteractivePhonePrototype({
             top: 11,
             width: 92,
             height: 9,
-            label: "Open Tuition Bill Detail",
+            label: "Open Bill Detail",
             onClick: () =>
-              openModal("bill-detail", "Opened Tuition Bill from Notification"),
+              openModal("bill-detail", "Opened Bill Detail from Notification"),
           },
           {
             id: "notif-class",
@@ -1099,7 +1216,7 @@ export function InteractivePhonePrototype({
             top: 21,
             width: 92,
             height: 9,
-            label: "Open Accounting Class in Calendar",
+            label: "Open Event in Calendar",
             onClick: () =>
               navigateTab("calendar", "Opened Calendar from Notification"),
           },
@@ -1147,9 +1264,9 @@ export function InteractivePhonePrototype({
             height: 6.5,
             label: "Light Appearance",
             onClick: () => {
-              setThemeAccent("blue");
+              setThemeAccent("green");
               onAppearanceChange("light");
-              setLastFeedback("Applied Light Mode + Manke Blue");
+              setLastFeedback("Applied Light Mode + Agila Green");
             },
           },
           {
@@ -1158,36 +1275,36 @@ export function InteractivePhonePrototype({
             top: 51,
             width: 29,
             height: 6.5,
-            label: "Dark Appearance (Manke Blue)",
+            label: "Dark Appearance (Agila Green)",
             onClick: () => {
-              setThemeAccent("blue");
+              setThemeAccent("green");
               onAppearanceChange("dark");
-              setLastFeedback("Applied Dark Mode + Manke Blue");
+              setLastFeedback("Applied Dark Mode + Agila Green");
             },
           },
           {
-            id: "themes-manke-blue",
+            id: "themes-agila-green",
             left: 5,
             top: 62,
             width: 90,
             height: 7,
-            label: "Accent: Manke Blue",
+            label: "Accent: Agila Green",
             onClick: () => {
-              setThemeAccent("blue");
-              setLastFeedback("Selected Manke Blue accent");
+              setThemeAccent("green");
+              setLastFeedback("Selected Agila Green accent");
             },
           },
           {
-            id: "themes-emerald-teal",
+            id: "themes-accent-alt",
             left: 5,
             top: 75,
             width: 90,
             height: 7.5,
-            label: "Accent: Dark Emerald Teal",
+            label: "Accent: Dark Accent Palette",
             onClick: () => {
-              setThemeAccent("teal");
+              setThemeAccent("accent");
               onAppearanceChange("dark");
-              setLastFeedback("Applied Dark Mode + Emerald Teal accent");
+              setLastFeedback("Applied Dark Mode + Accent palette");
             },
           },
         ];
@@ -1250,11 +1367,11 @@ export function InteractivePhonePrototype({
         {/* Left / Center: Live Interactive Phone Simulator */}
         <div className="flex flex-col items-center lg:col-span-5">
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-[64px] bg-gradient-to-tr from-[#2B8CF8]/18 via-[#1D6BF3]/10 to-transparent blur-2xl" />
+            <div className="pointer-events-none absolute -inset-6 rounded-[64px] bg-gradient-to-tr from-[#22C55E]/18 via-[#16A34A]/10 to-transparent blur-2xl" />
             <div className="relative">
               <RealPhoneFrame
                 capture={capture}
-                alt={`Interactive Manke ${meta.title} (${capture.label})`}
+                alt={`Interactive Agila ${meta.title} (${capture.label})`}
                 size="prototype"
                 priority
                 hotspots={hotspots}
@@ -1264,8 +1381,8 @@ export function InteractivePhonePrototype({
           </div>
 
           {/* Live feedback caption underneath phone */}
-          <div className="mt-4 flex max-w-[350px] items-center gap-2 rounded-full border border-[#CBE0FF] bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-slate-600 shadow-xs">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#1D6BF3]" />
+          <div className="mt-4 flex max-w-[350px] items-center gap-2 rounded-full border border-[#BBF0CF] bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-slate-600 shadow-xs">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" />
             <span className="truncate">{lastFeedback}</span>
           </div>
         </div>
@@ -1277,7 +1394,7 @@ export function InteractivePhonePrototype({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#EBF3FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1554D1]">
+                  <span className="inline-flex items-center rounded-full bg-[#E8F8EE] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
                     {meta.badge}
                   </span>
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-slate-500">
@@ -1292,11 +1409,11 @@ export function InteractivePhonePrototype({
                 </p>
               </div>
 
-              {(meta.isModal || history.length > 0) && (
+              {(meta.isModal || screen === "settings" || history.length > 0) && (
                 <button
                   type="button"
                   onClick={() => goBack()}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#1D6BF3] hover:bg-[#EBF3FF] hover:text-[#1554D1]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#16A34A] hover:bg-[#E8F8EE] hover:text-[#15803D]"
                 >
                   ← Back
                 </button>
@@ -1310,13 +1427,13 @@ export function InteractivePhonePrototype({
                 onClick={() => setShowHotspots((v) => !v)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                   showHotspots
-                    ? "border-[#1D6BF3] bg-[#EBF3FF] text-[#1554D1]"
+                    ? "border-[#16A34A] bg-[#E8F8EE] text-[#15803D]"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    showHotspots ? "bg-[#1D6BF3]" : "bg-slate-300"
+                    showHotspots ? "bg-[#16A34A]" : "bg-slate-300"
                   }`}
                 />
                 Show Touch Hotspots: {showHotspots ? "ON" : "OFF"}
@@ -1327,7 +1444,7 @@ export function InteractivePhonePrototype({
                   type="button"
                   onClick={() => {
                     onAppearanceChange("light");
-                    setThemeAccent("blue");
+                    setThemeAccent("green");
                     setLastFeedback("Switched to Light appearance");
                   }}
                   className={`rounded-lg px-3 py-1.5 transition ${
@@ -1346,7 +1463,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-lg px-3 py-1.5 transition ${
                     appearance === "dark"
-                      ? "bg-[#0F172A] text-white shadow-xs"
+                      ? "bg-[#0F2A1A] text-white shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -1357,7 +1474,7 @@ export function InteractivePhonePrototype({
 
             {/* Contextual Live State Switcher for Multi-Capture Screens */}
             {screen === "calendar" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Calendar View:
                 </span>
@@ -1371,8 +1488,8 @@ export function InteractivePhonePrototype({
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-bold capitalize transition ${
                       calendarView === v
-                        ? "bg-[#1D6BF3] text-white"
-                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#1D6BF3]"
+                        ? "bg-[#16A34A] text-white"
+                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#15803D]"
                     }`}
                   >
                     {v}
@@ -1382,34 +1499,52 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "budget" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Finance Segment:
                 </span>
-                {(["bills", "transactions", "categories"] as const).map(
-                  (seg) => (
-                    <button
-                      key={seg}
-                      type="button"
-                      onClick={() => {
-                        setBudgetTab(seg);
-                        setLastFeedback(`Switched Budget to ${seg}`);
-                      }}
-                      className={`rounded-full px-3 py-1 text-xs font-bold capitalize transition ${
-                        budgetTab === seg
-                          ? "bg-[#1D6BF3] text-white"
-                          : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#1D6BF3]"
-                      }`}
-                    >
-                      {seg}
-                    </button>
-                  )
-                )}
+                {(
+                  [
+                    { id: "savings", label: "Savings & Accounts" },
+                    { id: "transactions", label: "Transactions" },
+                    { id: "categories", label: "Categories" },
+                    { id: "bills", label: "Bills" },
+                  ] as const
+                ).map((seg) => (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    onClick={() => {
+                      if (seg.id === "savings" && appearance === "dark") {
+                        onAppearanceChange("light");
+                      }
+                      setBudgetTab(seg.id);
+                      setLastFeedback(`Switched Finance to ${seg.label}`);
+                    }}
+                    className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                      budgetTab === seg.id &&
+                      !(seg.id === "savings" && appearance === "dark")
+                        ? "bg-[#16A34A] text-white"
+                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#15803D]"
+                    }`}
+                  >
+                    {seg.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() =>
+                    openModal("account-detail", "Opened Account Detail sheet")
+                  }
+                  className="rounded-full border border-[#BBF0CF] bg-[#E8F8EE] px-3 py-1 text-xs font-bold text-[#15803D] transition hover:bg-[#DCF5E5]"
+                >
+                  Open Account Detail →
+                </button>
               </div>
             )}
 
             {screen === "bill-detail" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Payment State:
                 </span>
@@ -1421,7 +1556,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     !billPaid
-                      ? "bg-[#1D6BF3] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1431,11 +1566,11 @@ export function InteractivePhonePrototype({
                   type="button"
                   onClick={() => {
                     setBillPaid(true);
-                    setLastFeedback("Marked Paid (synced to Budget)");
+                    setLastFeedback("Marked Paid (synced to Finance)");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     billPaid
-                      ? "bg-[#1D6BF3] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1445,7 +1580,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "tasks" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Checklist Progress:
                 </span>
@@ -1463,7 +1598,7 @@ export function InteractivePhonePrototype({
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                       taskStep === item.step
-                        ? "bg-[#1D6BF3] text-white"
+                        ? "bg-[#16A34A] text-white"
                         : "bg-white text-slate-600 ring-1 ring-slate-200"
                     }`}
                   >
@@ -1474,7 +1609,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "reports" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Scroll Position:
                 </span>
@@ -1486,7 +1621,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     !reportsBottom
-                      ? "bg-[#1D6BF3] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1500,7 +1635,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     reportsBottom
-                      ? "bg-[#1D6BF3] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1510,20 +1645,20 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "themes" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Theme Preview:
                 </span>
                 <button
                   type="button"
                   onClick={() => {
-                    setThemeAccent("blue");
+                    setThemeAccent("green");
                     onAppearanceChange("light");
-                    setLastFeedback("Theme: Light (Manke Blue)");
+                    setLastFeedback("Theme: Light (Agila Green)");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     appearance === "light"
-                      ? "bg-[#1D6BF3] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1532,32 +1667,32 @@ export function InteractivePhonePrototype({
                 <button
                   type="button"
                   onClick={() => {
-                    setThemeAccent("blue");
+                    setThemeAccent("green");
                     onAppearanceChange("dark");
-                    setLastFeedback("Theme: Dark · Manke Blue");
+                    setLastFeedback("Theme: Dark · Agila Green");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                    appearance === "dark" && themeAccent === "blue"
-                      ? "bg-[#1D6BF3] text-white"
+                    appearance === "dark" && themeAccent === "green"
+                      ? "bg-[#16A34A] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
-                  Dark · Blue
+                  Dark · Agila Green
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setThemeAccent("teal");
+                    setThemeAccent("accent");
                     onAppearanceChange("dark");
-                    setLastFeedback("Theme: Dark · Emerald Teal");
+                    setLastFeedback("Theme: Dark · Accent Palette");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                    appearance === "dark" && themeAccent === "teal"
-                      ? "bg-[#0D9488] text-white"
+                    appearance === "dark" && themeAccent === "accent"
+                      ? "bg-[#02632D] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
-                  Dark · Emerald Teal
+                  Dark · Accent
                 </button>
               </div>
             )}
@@ -1567,7 +1702,7 @@ export function InteractivePhonePrototype({
           <div className="rounded-[28px] border border-slate-200/90 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
-                Quick Jump · All 35 Real App Captures
+                Quick Jump · All 37 Real App Captures
               </p>
               <span className="text-[11px] font-semibold text-slate-400">
                 1-click screen preview
@@ -1575,10 +1710,10 @@ export function InteractivePhonePrototype({
             </div>
 
             <div className="mt-4 space-y-4">
-              {/* Group 1: 5 Main Tabs (+ Onboarding) */}
+              {/* Group 1: Core 4 Tabs, Entry & Settings */}
               <div>
                 <p className="mb-2 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-                  5 Main Tabs &amp; Entry
+                  Core 4 Tabs, Entry &amp; Settings
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {QUICK_JUMP_MAIN.map((item) => {
@@ -1590,8 +1725,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#2B8CF8] via-[#1D6BF3] to-[#1554D1] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#93C5FD] hover:bg-[#EBF3FF] hover:text-[#1554D1]"
+                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
                         }`}
                       >
                         {item.label}
@@ -1604,7 +1739,7 @@ export function InteractivePhonePrototype({
               {/* Group 2: Modals & Forms */}
               <div>
                 <p className="mb-2 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-                  Modals &amp; Forms
+                  Modals, Sheets &amp; Forms
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {QUICK_JUMP_MODALS.map((item) => {
@@ -1616,8 +1751,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#2B8CF8] via-[#1D6BF3] to-[#1554D1] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#93C5FD] hover:bg-[#EBF3FF] hover:text-[#1554D1]"
+                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
                         }`}
                       >
                         {item.label}
@@ -1642,8 +1777,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#2B8CF8] via-[#1D6BF3] to-[#1554D1] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#93C5FD] hover:bg-[#EBF3FF] hover:text-[#1554D1]"
+                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
                         }`}
                       >
                         {item.label}

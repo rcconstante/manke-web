@@ -12,7 +12,7 @@ type ScreenId = PrototypeScreenId;
 
 type ScreenGroup =
   | "Onboarding"
-  | "Core 5 Tabs"
+  | "Core 4 Tabs & Settings"
   | "Forms & Modals"
   | "Settings Sub-Screens";
 
@@ -33,7 +33,7 @@ interface FlowWire {
   from: ScreenId;
   to: ScreenId;
   label: string;
-  fromSide: "right" | "bottom" | "left";
+  fromSide: "right" | "bottom" | "left" | "top";
   toSide: "left" | "top" | "right";
 }
 
@@ -42,27 +42,27 @@ const CARD_H = 582;
 
 const SCREEN_GROUPS: ScreenGroup[] = [
   "Onboarding",
-  "Core 5 Tabs",
+  "Core 4 Tabs & Settings",
   "Forms & Modals",
   "Settings Sub-Screens",
 ];
 
 const SCREENS: ScreenNode[] = [
-  // Row 1: Onboarding & Core 5 Tabs
+  // Row 1: Onboarding, Core 4 Tabs & Top-Right Settings
   {
     id: "onboarding",
     code: "01",
     title: "Onboarding",
     group: "Onboarding",
     summary:
-      "Single-button offline-first welcome screen straight into Manke Home — zero forced sign-up wall.",
+      "Single-button offline-first Agila welcome screen straight into Home — zero forced sign-up wall.",
     x: 40,
-    y: 60,
+    y: 120,
     variants: [
       {
         src: "/playground/00-onboarding.webp",
         label: "Welcome",
-        topBg: "#3B80DC",
+        topBg: "#02632D",
         darkStatusBar: true,
       },
     ],
@@ -71,22 +71,22 @@ const SCREENS: ScreenNode[] = [
     id: "home",
     code: "02",
     title: "Home",
-    group: "Core 5 Tabs",
+    group: "Core 4 Tabs & Settings",
     summary:
-      "Greeting header, Notifications bell, Budget Remaining hero card, Today's Schedule, Upcoming Bills, and Pending Tasks.",
+      "'Hello, Emma' greeting header, top-right Notifications bell & Settings ⚙️ gear, Total Savings, Budget card, Today's Schedule, Upcoming Bills, and Pending Tasks.",
     x: 390,
-    y: 60,
+    y: 120,
     variants: [
       {
         src: "/playground/01-home-light.webp",
         label: "Light",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
     ],
     darkCapture: {
       src: "/playground/01-home-dark.webp",
       label: "Dark",
-      topBg: "#13203A",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
@@ -94,27 +94,27 @@ const SCREENS: ScreenNode[] = [
     id: "calendar",
     code: "03",
     title: "Calendar",
-    group: "Core 5 Tabs",
+    group: "Core 4 Tabs & Settings",
     summary:
       "Week & Month toggle, color-coded schedule cards, event dots, and + Add Event FAB.",
     x: 740,
-    y: 60,
+    y: 120,
     variants: [
       {
         src: "/playground/02-calendar-week.webp",
         label: "Week View",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
       {
         src: "/playground/02-calendar-month.webp",
         label: "Month View",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
     ],
     darkCapture: {
       src: "/playground/02-calendar-dark.webp",
       label: "Dark",
-      topBg: "#13203A",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
@@ -122,32 +122,37 @@ const SCREENS: ScreenNode[] = [
     id: "budget",
     code: "04",
     title: "Finance",
-    group: "Core 5 Tabs",
+    group: "Core 4 Tabs & Settings",
     summary:
-      "Unified Finance hub with Home-style gradient hero card, Income vs Expenses, Reports & Insights pill, and Bills / Transactions (with By Category filter).",
-    x: 1440,
-    y: 60,
+      "Unified Finance hub with Savings & Accounts (Net worth, Cash, and My accounts grouped by E-wallets, Banks, Loans, Insurance, Assets, Receivables & Payables), Transactions (Daily/Weekly/Monthly Budget, Income/Expense/Transfer & By Category), Bills with category icons, and Reports.",
+    x: 1615,
+    y: 120,
     variants: [
       {
-        src: "/playground/03-budget-bills.webp",
-        label: "Bills",
-        topBg: "#DCEBFF",
+        src: "/playground/03-finance-savings.webp",
+        label: "Savings & Accounts",
+        topBg: "#DCF5E5",
       },
       {
         src: "/playground/03-budget-transactions.webp",
         label: "Transactions",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
       {
         src: "/playground/03-budget-categories.webp",
         label: "Categories",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
+      },
+      {
+        src: "/playground/03-budget-bills.webp",
+        label: "Bills",
+        topBg: "#DCF5E5",
       },
     ],
     darkCapture: {
       src: "/playground/03-budget-dark.webp",
       label: "Dark",
-      topBg: "#13203A",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
@@ -155,32 +160,32 @@ const SCREENS: ScreenNode[] = [
     id: "tasks",
     code: "05",
     title: "Tasks",
-    group: "Core 5 Tabs",
+    group: "Core 4 Tabs & Settings",
     summary:
       "Today's Productivity % card, Tasks / Completed toggle, live animated checkbox progress, and + New Task FAB.",
-    x: 2140,
-    y: 60,
+    x: 2490,
+    y: 120,
     variants: [
       {
         src: "/playground/05-tasks-light.webp",
         label: "0% Pending",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
       {
         src: "/playground/05-tasks-tick1.webp",
         label: "1st Ticked",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
       {
         src: "/playground/05-tasks-progress.webp",
         label: "25%+ Progress",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
     ],
     darkCapture: {
       src: "/playground/05-tasks-dark.webp",
       label: "Dark",
-      topBg: "#13203A",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
@@ -188,27 +193,27 @@ const SCREENS: ScreenNode[] = [
     id: "settings",
     code: "06",
     title: "Settings",
-    group: "Core 5 Tabs",
+    group: "Core 4 Tabs & Settings",
     summary:
-      "Clean 7-row Settings menu: Account, Appearance, Themes, Widget, Data & Backup, Language, and About Manke.",
-    x: 2840,
-    y: 60,
+      "Opened from Home's top-right ⚙️ Settings gear (with back arrow to Home). Account, Appearance, Color Theme, Widgets, Currency, Notifications, Security, Backup & Export, Subscription, and About Agila.",
+    x: 3190,
+    y: 120,
     variants: [
       {
         src: "/playground/07-settings-light.webp",
         label: "Light",
-        topBg: "#DCEBFF",
+        topBg: "#DCF5E5",
       },
     ],
     darkCapture: {
       src: "/playground/07-settings-dark.webp",
       label: "Dark",
-      topBg: "#13203A",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
 
-  // Row 2: Forms & Modals
+  // Row 2: Forms, Modals & Finance Sheets
   {
     id: "notifications",
     code: "07",
@@ -217,7 +222,7 @@ const SCREENS: ScreenNode[] = [
     summary:
       "Opened from Home's bell icon. Shows upcoming bill alerts and today's scheduled events with Mark all read.",
     x: 390,
-    y: 800,
+    y: 860,
     variants: [
       {
         src: "/playground/14-notifications.webp",
@@ -234,12 +239,12 @@ const SCREENS: ScreenNode[] = [
     summary:
       "Opened from Calendar + FAB. Title, date, start/end time, repeat cadence, reminders, location, and category.",
     x: 740,
-    y: 800,
+    y: 860,
     variants: [
       {
         src: "/playground/15-add-event.webp",
         label: "New Event",
-        topBg: "#7E839B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
     ],
@@ -250,9 +255,9 @@ const SCREENS: ScreenNode[] = [
     title: "Reports & Insights",
     group: "Forms & Modals",
     summary:
-      "Opened from Budget → Reports & Insights. 6-month cash flow chart, savings rate, category breakdown, and bills summary.",
+      "Opened from Finance → Reports. 6-month cash flow chart, savings rate, category breakdown, and bills summary.",
     x: 1090,
-    y: 800,
+    y: 860,
     variants: [
       {
         src: "/playground/06-reports.webp",
@@ -267,32 +272,50 @@ const SCREENS: ScreenNode[] = [
     ],
   },
   {
-    id: "add-transaction",
+    id: "account-detail",
     code: "10",
+    title: "Account Detail",
+    group: "Forms & Modals",
+    summary:
+      "Opened by tapping any account in Finance → Savings. Displays live balance, account activity history, and Transfer / Edit / Delete quick actions.",
+    x: 1440,
+    y: 860,
+    variants: [
+      {
+        src: "/playground/03-account-detail.webp",
+        label: "Account Detail",
+        topBg: "#6B7E72",
+        darkStatusBar: true,
+      },
+    ],
+  },
+  {
+    id: "add-transaction",
+    code: "11",
     title: "Add Transaction Form",
     group: "Forms & Modals",
     summary:
-      "Opened from Budget + FAB on Transactions/Categories. Quick Expense or Income sheet with category chips and date.",
-    x: 1440,
-    y: 800,
+      "Opened from Finance → Transactions. Quick Expense or Income sheet with Cash & bank/e-wallet account chips, category chips, and date.",
+    x: 1790,
+    y: 860,
     variants: [
       {
         src: "/playground/03-budget-add.webp",
         label: "Add Transaction",
-        topBg: "#7E839B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
     ],
   },
   {
     id: "bill-detail",
-    code: "11",
+    code: "12",
     title: "Bill Detail",
     group: "Forms & Modals",
     summary:
-      "Opened by tapping any bill in Budget → Bills. Mark bills Paid in one tap and auto-sync payments into Budget.",
-    x: 1790,
-    y: 800,
+      "Opened by tapping any bill in Finance → Bills. Mark bills Paid in one tap and auto-sync payments into Finance.",
+    x: 2140,
+    y: 860,
     variants: [
       {
         src: "/playground/04-bills-detail.webp",
@@ -308,36 +331,36 @@ const SCREENS: ScreenNode[] = [
   },
   {
     id: "add-bill",
-    code: "12",
+    code: "13",
     title: "Add Bill Form",
     group: "Forms & Modals",
     summary:
-      "Recurring Bill creation/edit form sheet with amount, first due date, monthly/weekly/yearly recurrence, and reminder alerts.",
-    x: 1790,
-    y: 1540,
+      "Recurring Bill creation/edit form sheet with amount, first due date, monthly/weekly/yearly recurrence, category icon, and reminder alerts.",
+    x: 2140,
+    y: 1600,
     variants: [
       {
         src: "/playground/16-add-bill.webp",
         label: "Add Recurring Bill",
-        topBg: "#86879B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
     ],
   },
   {
     id: "add-task",
-    code: "13",
+    code: "14",
     title: "New Task Form",
     group: "Forms & Modals",
     summary:
       "Opened from Tasks + FAB. Add checklist items with optional due date/time, reminder, priority level, and description.",
-    x: 2140,
-    y: 800,
+    x: 2490,
+    y: 860,
     variants: [
       {
         src: "/playground/17-add-task.webp",
         label: "New Task",
-        topBg: "#7E839B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
     ],
@@ -346,13 +369,13 @@ const SCREENS: ScreenNode[] = [
   // Settings Sub-Screens (Rows 2 & 3 on right side)
   {
     id: "account",
-    code: "14",
+    code: "15",
     title: "Account",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → Account. Profile avatar, VIP badge, Cloud Backup & Sync status, Redeem Code, and Log In / Create Account.",
-    x: 2490,
-    y: 800,
+      "Settings → Account. Profile avatar, Agila VIP badge, Cloud Backup & Sync status, Redeem Code, and Log In / Create Account.",
+    x: 2840,
+    y: 860,
     variants: [
       {
         src: "/playground/08-account.webp",
@@ -363,13 +386,13 @@ const SCREENS: ScreenNode[] = [
   },
   {
     id: "appearance",
-    code: "15",
+    code: "16",
     title: "Preferences",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → Preferences. Currency selector (32+ currencies), Monthly Budget cap, and Notification reminder switches.",
-    x: 2840,
-    y: 800,
+      "Settings → Preferences. Currency selector (32+ currencies), Budget cap & period, and Notification reminder switches.",
+    x: 3190,
+    y: 860,
     variants: [
       {
         src: "/playground/09-appearance.webp",
@@ -380,49 +403,49 @@ const SCREENS: ScreenNode[] = [
   },
   {
     id: "themes",
-    code: "16",
+    code: "17",
     title: "Appearance & Themes",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → Appearance & Themes sheet. System/Light/Dark mode and 5 curated accent palettes in one unified sheet.",
-    x: 3190,
-    y: 800,
+      "Settings → Appearance & Color Theme. System/Light/Dark mode and curated Agila Green & accent color palettes.",
+    x: 3540,
+    y: 860,
     variants: [
       {
         src: "/playground/10-themes-light.webp",
         label: "Light Sheet",
-        topBg: "#7E839B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
       {
         src: "/playground/10-themes-dark.webp",
-        label: "Dark · Blue",
-        topBg: "#151934",
+        label: "Dark · Green",
+        topBg: "#0F2A1A",
         darkStatusBar: true,
       },
       {
         src: "/playground/10-themes-accent.webp",
-        label: "Dark · Teal",
-        topBg: "#131D2A",
+        label: "Dark · Accent",
+        topBg: "#0F2A1A",
         darkStatusBar: true,
       },
     ],
     darkCapture: {
       src: "/playground/10-themes-dark.webp",
-      label: "Dark · Blue",
-      topBg: "#151934",
+      label: "Dark · Green",
+      topBg: "#0F2A1A",
       darkStatusBar: true,
     },
   },
   {
     id: "widgets",
-    code: "17",
+    code: "18",
     title: "Widget Studio",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → Widget. Live iOS WidgetKit & Android Home Screen widget previews for Budget, Upcoming Bills, and Pending Tasks.",
-    x: 3540,
-    y: 800,
+      "Settings → Widgets. Light-style theme-colored iOS WidgetKit & Android Home Screen widget previews for Budget, Upcoming Bills, Calendar, and Pending Tasks.",
+    x: 3890,
+    y: 860,
     variants: [
       {
         src: "/playground/11-widgets.webp",
@@ -433,30 +456,30 @@ const SCREENS: ScreenNode[] = [
   },
   {
     id: "signin",
-    code: "18",
+    code: "19",
     title: "Sign In",
     group: "Settings Sub-Screens",
     summary:
-      "Optional Cloud Sync Sign In opened from Account or Data & Backup to securely sync workspace data across devices.",
-    x: 2490,
-    y: 1540,
+      "Optional Cloud Sync Sign In opened from Account or Data & Backup to securely sync Agila workspace data across devices.",
+    x: 2840,
+    y: 1600,
     variants: [
       {
         src: "/playground/13-signin.webp",
         label: "Sign In",
-        topBg: "#B1D0FA",
+        topBg: "#DCF5E5",
       },
     ],
   },
   {
     id: "data-backup",
-    code: "19",
+    code: "20",
     title: "Data & Backup",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → Data & Backup. Cloud Backup & Sync, JSON export/import, reset demo records, and clear local workspace.",
-    x: 2840,
-    y: 1540,
+      "Settings → Backup & Export. Cloud Backup & Sync, JSON/CSV export & import, reset demo records, and clear local workspace.",
+    x: 3190,
+    y: 1600,
     variants: [
       {
         src: "/playground/12-data-backup.webp",
@@ -467,35 +490,35 @@ const SCREENS: ScreenNode[] = [
   },
   {
     id: "language",
-    code: "20",
+    code: "21",
     title: "Language",
     group: "Settings Sub-Screens",
     summary:
       "Settings → Language bottom sheet with default app language selection and future localization support.",
-    x: 3190,
-    y: 1540,
+    x: 3540,
+    y: 1600,
     variants: [
       {
         src: "/playground/18-language.webp",
         label: "Language",
-        topBg: "#7E839B",
+        topBg: "#6B7E72",
         darkStatusBar: true,
       },
     ],
   },
   {
     id: "about",
-    code: "21",
-    title: "About Manke",
+    code: "22",
+    title: "About Agila",
     group: "Settings Sub-Screens",
     summary:
-      "Settings → About Manke. Version 1.0.0, website, Terms of Service, Privacy Policy, Open Source License, and Rate Manke.",
-    x: 3540,
-    y: 1540,
+      "Settings → About Agila. Version 1.0.0, website, Terms of Service, Privacy Policy, Open Source License, and Rate Agila.",
+    x: 3890,
+    y: 1600,
     variants: [
       {
         src: "/playground/19-about.webp",
-        label: "About Manke",
+        label: "About Agila",
         topBg: "#FFFFFF",
       },
     ],
@@ -503,7 +526,7 @@ const SCREENS: ScreenNode[] = [
 ];
 
 const WIRES: FlowWire[] = [
-  // Top row 5-tab core flow
+  // Top row 4-tab core flow + Home top-right Settings gear
   {
     id: "w-onboard-home",
     from: "onboarding",
@@ -537,15 +560,15 @@ const WIRES: FlowWire[] = [
     toSide: "left",
   },
   {
-    id: "w-tasks-settings",
-    from: "tasks",
+    id: "w-home-settings",
+    from: "home",
     to: "settings",
-    label: "Settings Tab",
-    fromSide: "right",
-    toSide: "left",
+    label: "Settings ⚙️",
+    fromSide: "top",
+    toSide: "top",
   },
 
-  // Tab -> Modals & Forms
+  // Tab -> Modals, Sheets & Forms
   {
     id: "w-home-notif",
     from: "home",
@@ -567,6 +590,14 @@ const WIRES: FlowWire[] = [
     from: "budget",
     to: "reports",
     label: "Reports Pill",
+    fromSide: "bottom",
+    toSide: "top",
+  },
+  {
+    id: "w-budget-accountdetail",
+    from: "budget",
+    to: "account-detail",
+    label: "Tap account",
     fromSide: "bottom",
     toSide: "top",
   },
@@ -616,7 +647,7 @@ const WIRES: FlowWire[] = [
     id: "w-settings-appearance",
     from: "settings",
     to: "appearance",
-    label: "Appearance",
+    label: "Preferences",
     fromSide: "bottom",
     toSide: "top",
   },
@@ -653,7 +684,7 @@ const WIRES: FlowWire[] = [
     toSide: "right",
   },
   {
-    id: "w-appearance-backup",
+    id: "w-settings-backup",
     from: "settings",
     to: "data-backup",
     label: "Data & Backup",
@@ -672,14 +703,14 @@ const WIRES: FlowWire[] = [
     id: "w-settings-about",
     from: "settings",
     to: "about",
-    label: "About Manke",
+    label: "About Agila",
     fromSide: "bottom",
     toSide: "top",
   },
 ];
 
-const CANVAS_W = 3920;
-const CANVAS_H = 2280;
+const CANVAS_W = 4280;
+const CANVAS_H = 2340;
 
 function anchorPoint(
   node: ScreenNode,
@@ -704,7 +735,7 @@ export function FigmaPlayground() {
   const [variantIndex, setVariantIndex] = useState<
     Partial<Record<ScreenId, number>>
   >({});
-  const [zoom, setZoom] = useState(0.46);
+  const [zoom, setZoom] = useState(0.44);
   const [pan, setPan] = useState({ x: 24, y: 20 });
   const [focusedModal, setFocusedModal] = useState<ScreenId | null>(null);
   const [copied, setCopied] = useState(false);
@@ -744,7 +775,7 @@ export function FigmaPlayground() {
       const node = screenMap[id];
       setPan({
         x: Math.round(-node.x * zoom + 120),
-        y: Math.round(-node.y * zoom + 36),
+        y: Math.round(-node.y * zoom + 48),
       });
     }
   };
@@ -766,15 +797,15 @@ export function FigmaPlayground() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-69px)] flex-col bg-[#F1F5FB] text-[#0F172A]">
+    <div className="flex min-h-[calc(100vh-69px)] flex-col bg-[#F8FCF9] text-[#0F172A]">
       {/* Figma-Style Top Toolbar */}
       <div className="sticky top-[68px] z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2B8CF8] via-[#1D6BF3] to-[#1554D1] px-2.5 py-1 text-xs font-bold text-white shadow-xs">
-            ◆ Manke Screen Playground
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] px-2.5 py-1 text-xs font-bold text-white shadow-xs">
+            ◆ Agila Screen Playground
           </span>
-          <span className="hidden rounded-full border border-[#CBE0FF] bg-[#EBF3FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1554D1] xl:inline-flex">
-            35 Real Expo Captures
+          <span className="hidden rounded-full border border-[#BBF0CF] bg-[#E8F8EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803D] xl:inline-flex">
+            37 Real Expo Captures
           </span>
 
           {/* 3-Mode View Switcher */}
@@ -784,7 +815,7 @@ export function FigmaPlayground() {
               onClick={() => setViewMode("interactive")}
               className={`rounded-md px-3 py-1 transition ${
                 viewMode === "interactive"
-                  ? "bg-white text-[#1554D1] shadow-sm"
+                  ? "bg-white text-[#15803D] shadow-sm"
                   : "text-slate-500 hover:text-slate-800"
               }`}
             >
@@ -839,7 +870,7 @@ export function FigmaPlayground() {
             }}
             className={`rounded-md px-3 py-1 transition ${
               appearance === "dark"
-                ? "bg-[#0F172A] text-white shadow-sm"
+                ? "bg-[#0F2A1A] text-white shadow-sm"
                 : "text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -856,7 +887,7 @@ export function FigmaPlayground() {
                 onClick={() => setShowWires((v) => !v)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                   showWires
-                    ? "border-blue-200 bg-blue-50 text-blue-700"
+                    ? "border-[#BBF0CF] bg-[#E8F8EE] text-[#15803D]"
                     : "border-slate-200 bg-white text-slate-600"
                 }`}
               >
@@ -888,7 +919,7 @@ export function FigmaPlayground() {
                 <button
                   type="button"
                   onClick={() => {
-                    setZoom(0.46);
+                    setZoom(0.44);
                     setPan({ x: 24, y: 20 });
                   }}
                   className="border-l border-slate-200 px-2 py-1 text-[11px] hover:bg-slate-100"
@@ -902,7 +933,7 @@ export function FigmaPlayground() {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D6BF3]"
+            className="rounded-lg bg-[#0F2A1A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#16A34A]"
           >
             {copied ? "Link Copied ✓" : "Share Link"}
           </button>
@@ -919,7 +950,7 @@ export function FigmaPlayground() {
                 Live App Screens ({SCREENS.length})
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                35 real Expo Web captures · 5-tab layout
+                37 real Expo captures · 4-tab layout + Settings ⚙️
               </p>
             </div>
 
@@ -939,7 +970,7 @@ export function FigmaPlayground() {
                           onClick={() => focusScreenOnCanvas(s.id)}
                           className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-semibold transition ${
                             active
-                              ? "bg-gradient-to-r from-[#2B8CF8] via-[#1D6BF3] to-[#1554D1] text-white shadow-sm"
+                              ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-sm"
                               : "text-slate-700 hover:bg-slate-100"
                           }`}
                         >
@@ -954,7 +985,7 @@ export function FigmaPlayground() {
                               className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
                                 active
                                   ? "bg-white/20 text-white"
-                                  : "bg-blue-50 text-blue-600"
+                                  : "bg-[#E8F8EE] text-[#15803D]"
                               }`}
                             >
                               {s.variants.length} states
@@ -969,7 +1000,7 @@ export function FigmaPlayground() {
             </div>
 
             {/* Selected Screen Inspector */}
-            <div className="border-t border-slate-200 bg-slate-50 p-4">
+            <div className="border-t border-slate-200 bg-[#F8FCF9] p-4">
               <p className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
                 Selected · {selectedScreen.code}
               </p>
@@ -1001,8 +1032,8 @@ export function FigmaPlayground() {
                           }
                           className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
                             active
-                              ? "bg-[#1D6BF3] text-white"
-                              : "border border-slate-200 bg-white text-slate-600 hover:border-blue-300"
+                              ? "bg-[#16A34A] text-white"
+                              : "border border-slate-200 bg-white text-slate-600 hover:border-[#BBF0CF] hover:text-[#15803D]"
                           }`}
                         >
                           {v.label}
@@ -1037,14 +1068,14 @@ export function FigmaPlayground() {
                 <button
                   type="button"
                   onClick={() => openInInteractive(selectedId)}
-                  className="rounded-xl bg-[#1D6BF3] py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#1554D1]"
+                  className="rounded-xl bg-[#16A34A] py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#15803D]"
                 >
                   Try Live
                 </button>
                 <button
                   type="button"
                   onClick={() => setFocusedModal(selectedId)}
-                  className="rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-[#0F172A] shadow-xs transition hover:border-blue-300 hover:text-blue-700"
+                  className="rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-[#0F172A] shadow-xs transition hover:border-[#BBF0CF] hover:text-[#15803D]"
                 >
                   Focus Crop
                 </button>
@@ -1066,7 +1097,7 @@ export function FigmaPlayground() {
             className="relative flex-1 cursor-grab overflow-hidden active:cursor-grabbing"
             style={{
               backgroundImage:
-                "radial-gradient(circle, rgba(15,23,42,0.12) 1px, transparent 1px)",
+                "radial-gradient(circle, rgba(22,163,74,0.14) 1px, transparent 1px)",
               backgroundSize: "22px 22px",
             }}
             onMouseDown={(e) => {
@@ -1095,9 +1126,9 @@ export function FigmaPlayground() {
             }}
           >
             {/* Helper hint pill */}
-            <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm backdrop-blur">
+            <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-full border border-[#BBF0CF] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm backdrop-blur">
               Drag canvas to pan · Toggle <b>Light / Dark Captures</b> above ·
-              Click any artboard to inspect real Expo Web states
+              Click any artboard to inspect real Agila states
             </div>
 
             <div
@@ -1109,13 +1140,13 @@ export function FigmaPlayground() {
               }}
             >
               {/* Subtle Section Labels on Canvas */}
-              <div className="pointer-events-none absolute top-2 left-10 text-xs font-extrabold tracking-widest text-slate-400 uppercase">
-                Row 1 · Onboarding &amp; Core 5 Tabs
+              <div className="pointer-events-none absolute top-3 left-10 text-xs font-extrabold tracking-widest text-slate-400 uppercase">
+                Row 1 · Onboarding, Core 4 Tabs &amp; Top-Right Settings ⚙️
               </div>
-              <div className="pointer-events-none absolute top-[760px] left-[390px] text-xs font-extrabold tracking-widest text-slate-400 uppercase">
-                Row 2 · Forms, Modals &amp; Primary Settings
+              <div className="pointer-events-none absolute top-[820px] left-[390px] text-xs font-extrabold tracking-widest text-slate-400 uppercase">
+                Row 2 · Forms, Modals, Finance Sheets &amp; Primary Settings
               </div>
-              <div className="pointer-events-none absolute top-[1500px] left-[1790px] text-xs font-extrabold tracking-widest text-slate-400 uppercase">
+              <div className="pointer-events-none absolute top-[1560px] left-[2140px] text-xs font-extrabold tracking-widest text-slate-400 uppercase">
                 Row 3 · Secondary Sheets &amp; Settings Sub-Screens
               </div>
 
@@ -1136,7 +1167,7 @@ export function FigmaPlayground() {
                       markerHeight="7"
                       orient="auto-start-reverse"
                     >
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D6BF3" />
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A" />
                     </marker>
                     <marker
                       id="arrow-muted"
@@ -1158,7 +1189,15 @@ export function FigmaPlayground() {
                       wire.from === selectedId || wire.to === selectedId;
 
                     let d = "";
-                    if (
+                    let labelX = (p1.x + p2.x) / 2;
+                    let labelY = (p1.y + p2.y) / 2;
+
+                    if (wire.fromSide === "top" && wire.toSide === "top") {
+                      const archY = Math.min(p1.y, p2.y) - 108;
+                      d = `M ${p1.x} ${p1.y} C ${p1.x} ${archY}, ${p2.x} ${archY}, ${p2.x} ${p2.y}`;
+                      labelX = (p1.x + p2.x) / 2;
+                      labelY = 0.25 * p1.y + 0.75 * archY;
+                    } else if (
                       (wire.fromSide === "right" && wire.toSide === "left") ||
                       (wire.fromSide === "left" && wire.toSide === "right")
                     ) {
@@ -1169,18 +1208,15 @@ export function FigmaPlayground() {
                       d = `M ${p1.x} ${p1.y} C ${p1.x} ${midY}, ${p2.x} ${midY}, ${p2.x} ${p2.y}`;
                     }
 
-                    const labelX = (p1.x + p2.x) / 2;
-                    const labelY = (p1.y + p2.y) / 2;
-
                     return (
                       <g key={wire.id}>
                         <path
                           d={d}
                           fill="none"
-                          stroke={isHighlighted ? "#1D6BF3" : "#94A3B8"}
+                          stroke={isHighlighted ? "#16A34A" : "#94A3B8"}
                           strokeWidth={isHighlighted ? 3 : 2}
                           strokeDasharray={isHighlighted ? undefined : "6 6"}
-                          opacity={isHighlighted ? 0.95 : 0.4}
+                          opacity={isHighlighted ? 0.95 : 0.42}
                           markerEnd={
                             isHighlighted
                               ? "url(#arrow-active)"
@@ -1193,8 +1229,8 @@ export function FigmaPlayground() {
                           width={116}
                           height={24}
                           rx={12}
-                          fill={isHighlighted ? "#1D6BF3" : "#FFFFFF"}
-                          stroke={isHighlighted ? "#1D6BF3" : "#CBD5E1"}
+                          fill={isHighlighted ? "#16A34A" : "#FFFFFF"}
+                          stroke={isHighlighted ? "#16A34A" : "#CBD5E1"}
                           strokeWidth={1.2}
                         />
                         <text
@@ -1228,7 +1264,7 @@ export function FigmaPlayground() {
                     <div className="mb-2 flex items-center justify-between px-1">
                       <span
                         className="flex items-center gap-1.5 text-xs font-bold"
-                        style={{ color: isSelected ? "#1D6BF3" : "#475569" }}
+                        style={{ color: isSelected ? "#16A34A" : "#475569" }}
                       >
                         <span className="font-mono text-[11px] opacity-75">
                           {node.code}
@@ -1241,7 +1277,7 @@ export function FigmaPlayground() {
                           e.stopPropagation();
                           setFocusedModal(node.id);
                         }}
-                        className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs ring-1 ring-slate-200 hover:text-blue-600"
+                        className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs ring-1 ring-slate-200 hover:text-[#15803D]"
                       >
                         Crop / Focus
                       </button>
@@ -1251,13 +1287,13 @@ export function FigmaPlayground() {
                       className="rounded-[42px] p-1 transition"
                       style={{
                         boxShadow: isSelected
-                          ? "0 0 0 3px #1D6BF3"
+                          ? "0 0 0 3px #16A34A"
                           : "0 0 0 1px transparent",
                       }}
                     >
                       <RealPhoneFrame
                         capture={capture}
-                        alt={`Manke ${node.title} (${capture.label})`}
+                        alt={`Agila ${node.title} (${capture.label})`}
                         priority={node.code === "01" || node.code === "02"}
                       />
                     </div>
@@ -1287,8 +1323,8 @@ export function FigmaPlayground() {
                               }}
                               className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold transition ${
                                 active
-                                  ? "bg-[#1D6BF3] text-white shadow-xs"
-                                  : "bg-white/95 text-slate-600 ring-1 ring-slate-200 hover:text-blue-600"
+                                  ? "bg-[#16A34A] text-white shadow-xs"
+                                  : "bg-white/95 text-slate-600 ring-1 ring-slate-200 hover:text-[#15803D]"
                               }`}
                             >
                               {v.label}
@@ -1308,22 +1344,22 @@ export function FigmaPlayground() {
             <div className="mx-auto max-w-6xl">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold tracking-widest text-[#1D6BF3] uppercase">
+                  <p className="text-xs font-bold tracking-widest text-[#16A34A] uppercase">
                     Real Expo React Native Captures · {SCREENS.length} Screens ·
-                    35 States
+                    37 States
                   </p>
                   <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
-                    Manke Complete Screen Gallery
+                    Agila Complete Screen Gallery
                   </h1>
                   <p className="mt-1 text-sm text-slate-600">
-                    Every screen below is captured directly from the live Manke
+                    Every screen below is captured directly from the live Agila
                     app. Switch Light / Dark captures, inspect state variants,
                     or jump straight into Interactive App mode.
                   </p>
                 </div>
                 <Link
                   href="/"
-                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
                 >
                   ← Back to Landing Page
                 </Link>
@@ -1365,14 +1401,14 @@ export function FigmaPlayground() {
                                   <button
                                     type="button"
                                     onClick={() => openInInteractive(node.id)}
-                                    className="rounded-full border border-[#CBE0FF] bg-[#EBF3FF] px-2.5 py-1 text-[11px] font-bold text-[#1554D1] hover:bg-[#DCEBFF]"
+                                    className="rounded-full border border-[#BBF0CF] bg-[#E8F8EE] px-2.5 py-1 text-[11px] font-bold text-[#15803D] hover:bg-[#DCF5E5]"
                                   >
                                     Try
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setFocusedModal(node.id)}
-                                    className="rounded-full bg-gradient-to-r from-[#2B8CF8] to-[#1D6BF3] px-3 py-1 text-[11px] font-bold text-white"
+                                    className="rounded-full bg-gradient-to-r from-[#22C55E] to-[#16A34A] px-3 py-1 text-[11px] font-bold text-white"
                                   >
                                     Focus
                                   </button>
@@ -1381,7 +1417,7 @@ export function FigmaPlayground() {
 
                               <RealPhoneFrame
                                 capture={capture}
-                                alt={`Manke ${node.title} (${capture.label})`}
+                                alt={`Agila ${node.title} (${capture.label})`}
                               />
 
                               {node.variants.length > 1 ? (
@@ -1406,8 +1442,8 @@ export function FigmaPlayground() {
                                         }
                                         className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold transition ${
                                           active
-                                            ? "bg-[#1D6BF3] text-white"
-                                            : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300"
+                                            ? "bg-[#16A34A] text-white"
+                                            : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-[#BBF0CF] hover:text-[#15803D]"
                                         }`}
                                       >
                                         {v.label}
@@ -1478,8 +1514,8 @@ export function FigmaPlayground() {
                       }
                       className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                         active
-                          ? "bg-[#1D6BF3] text-white"
-                          : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300"
+                          ? "bg-[#16A34A] text-white"
+                          : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-[#BBF0CF] hover:text-[#15803D]"
                       }`}
                     >
                       {v.label}
@@ -1492,7 +1528,7 @@ export function FigmaPlayground() {
             <div className="py-1">
               <RealPhoneFrame
                 capture={resolveCapture(screenMap[focusedModal])}
-                alt={`Manke ${screenMap[focusedModal].title}`}
+                alt={`Agila ${screenMap[focusedModal].title}`}
                 size="focus"
                 priority
               />
@@ -1510,14 +1546,14 @@ export function FigmaPlayground() {
                   setFocusedModal(null);
                   openInInteractive(target);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1D6BF3] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1554D1]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#15803D]"
               >
                 Open in Interactive App
               </button>
               <a
                 href={resolveCapture(screenMap[focusedModal]).src}
-                download={`manke-${focusedModal}.webp`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1D6BF3]"
+                download={`agila-${focusedModal}.webp`}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F2A1A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#16A34A]"
               >
                 Download Raw Capture
               </a>

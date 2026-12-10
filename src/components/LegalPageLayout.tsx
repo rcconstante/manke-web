@@ -27,10 +27,10 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="bg-[#F8FAFF]">
+    <div className="bg-[#F8FCF9]">
       <article className="mx-auto max-w-2xl px-5 py-16 sm:px-8 sm:py-24">
         <header className="text-center">
-          <p className="text-xs font-bold tracking-[0.14em] text-[#1D6BF3] uppercase">
+          <p className="text-xs font-bold tracking-[0.14em] text-[#16A34A] uppercase">
             Legal
           </p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
@@ -57,7 +57,7 @@ export function LegalPageLayout({
                   href={item.href}
                   className={
                     isActive
-                      ? "font-semibold text-[#1D6BF3]"
+                      ? "font-semibold text-[#16A34A]"
                       : "text-[#64748B] transition hover:text-[#0F172A]"
                   }
                 >
@@ -65,6 +65,12 @@ export function LegalPageLayout({
                 </Link>
               );
             })}
+            <Link
+              href="/support"
+              className="text-[#64748B] transition hover:text-[#0F172A]"
+            >
+              Support
+            </Link>
           </nav>
         </footer>
       </article>

@@ -3,19 +3,19 @@ import Link from "next/link";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#0F172A]/[0.06] bg-[#FAFAFC]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#0F172A]/[0.06] bg-[#F8FCF9]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/logo.png"
-            alt="Manke"
+            alt="Agila"
             width={34}
             height={34}
             className="rounded-xl shadow-sm"
             priority
           />
           <span className="text-xl font-extrabold tracking-tight text-[#0F172A]">
-            Manke
+            Agila
           </span>
         </Link>
 
@@ -26,10 +26,13 @@ export function Navbar() {
             </Link>
             <Link
               href="/playground"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#1D6BF3] transition hover:text-[#1554D1]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#16A34A] transition hover:text-[#15803D]"
             >
               <span>◆</span>
-              Playground
+              Wireframe
+            </Link>
+            <Link href="/support" className="transition hover:text-[#0F172A]">
+              Support
             </Link>
             <Link href="/privacy" className="transition hover:text-[#0F172A]">
               Privacy
@@ -41,9 +44,9 @@ export function Navbar() {
 
           <Link
             href="/#download"
-            className="rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D6BF3]"
+            className="rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#16A34A]"
           >
-            Download Manke
+            Download Agila
           </Link>
         </div>
       </div>

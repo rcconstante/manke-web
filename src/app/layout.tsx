@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { APP_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,24 +16,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://get-manke.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Manke — Your all-in-one life & budget app",
-    template: "%s | Manke",
+    default: "Agila — Your all-in-one life & finance app",
+    template: "%s | Agila",
   },
   description:
-    "Track savings, plan your schedule, manage recurring bills, and stay on top of daily tasks in one calm mobile app — works offline first, with optional cloud sync.",
+    "Track net worth, Cash, banks, e-wallets, budgets, recurring bills, schedules, and daily tasks in one calm mobile app — works offline first, with optional cloud sync.",
   icons: {
     icon: "/favicon.png",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Manke — Your all-in-one life & budget app",
+    title: "Agila — Your all-in-one life & finance app",
     description:
-      "Track savings, plan your schedule, manage recurring bills, and stay on top of daily tasks in one calm mobile app.",
-    url: "https://get-manke.vercel.app",
-    siteName: "Manke",
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Manke Logo" }],
+      "Track net worth, accounts, budgets, recurring bills, schedules, and daily tasks in one calm mobile app.",
+    url: SITE_URL,
+    siteName: APP_NAME,
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Agila Logo" }],
     type: "website",
   },
 };
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAFC] text-[#17112E]">
+      <body className="min-h-full flex flex-col bg-[#F8FCF9] text-[#0F172A]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
