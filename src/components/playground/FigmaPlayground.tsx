@@ -73,7 +73,7 @@ const SCREENS: ScreenNode[] = [
     title: "Home",
     group: "Core 4 Tabs & Settings",
     summary:
-      "'Hello, Emma' greeting header, top-right Notifications bell & Settings ⚙️ gear, Total Savings, Budget card, Today's Schedule, Upcoming Bills, and Pending Tasks.",
+      "Finance-first Home: Total Net Worth, balanced 2×2 My Accounts grid with View more, Monthly Budget card, Upcoming Payments / Today's Schedule / Tasks rows, Recent Transactions, and floating pill nav with smart center + Quick Add menu.",
     x: 390,
     y: 120,
     variants: [
@@ -81,6 +81,12 @@ const SCREENS: ScreenNode[] = [
         src: "/playground/01-home-light.webp",
         label: "Light",
         topBg: "#DCF5E5",
+      },
+      {
+        src: "/playground/01-home-quickadd.webp",
+        label: "Quick Add",
+        topBg: "#7B8C82",
+        darkStatusBar: true,
       },
     ],
     darkCapture: {

@@ -10,6 +10,7 @@ import {
 export type PrototypeScreenId =
   | "onboarding"
   | "home"
+  | "quick-add"
   | "calendar"
   | "budget"
   | "account-detail"
@@ -53,8 +54,16 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "home",
     badge: "Tab 1 · Home",
     title: "Home Dashboard",
-    note: "Greeting header ('Hello, Emma'), top-right Notifications bell & Settings ⚙️ gear, Total Savings, Budget card, Today's Schedule, Upcoming Bills, and Pending Tasks.",
+    note: "Finance-first Home with Total Net Worth, balanced 2×2 My Accounts grid (with View more), Monthly Budget card, Upcoming Payments / Today's Schedule / Tasks rows, Recent Transactions, and floating pill nav with smart center +.",
     isModal: false,
+    defaultBack: "home",
+  },
+  "quick-add": {
+    id: "quick-add",
+    badge: "Smart + Menu",
+    title: "Home Quick Add Menu",
+    note: "Tapping the center green + button on Home rotates it into × and reveals 7 one-tap shortcuts: Expense, Income, Transfer, Account, Bill, Event, and Task.",
+    isModal: true,
     defaultBack: "home",
   },
   calendar: {
@@ -229,6 +238,7 @@ const QUICK_JUMP_MAIN: { id: PrototypeScreenId; label: string }[] = [
 ];
 
 const QUICK_JUMP_MODALS: { id: PrototypeScreenId; label: string }[] = [
+  { id: "quick-add", label: "Quick Add Menu" },
   { id: "notifications", label: "Notifications" },
   { id: "add-event", label: "New Event Form" },
   { id: "account-detail", label: "Account Detail" },
@@ -339,6 +349,13 @@ export function InteractivePhonePrototype({
               label: "Home · Light",
               topBg: "#DCF5E5",
             };
+      case "quick-add":
+        return {
+          src: "/playground/01-home-quickadd.webp",
+          label: "Home · Quick Add",
+          topBg: "#7B8C82",
+          darkStatusBar: true,
+        };
       case "calendar":
         if (calendarView === "month") {
           return {
@@ -577,41 +594,66 @@ export function InteractivePhonePrototype({
 
   // Build exact clickable touch hotspots for the active real screen
   const hotspots: PhoneHotspot[] = useMemo(() => {
-    // Updated Agila 4-tab bottom navigation bar: Home, Calendar, Finance, Tasks
+    // Floating pill bottom navigation bar: Home · Calendar · (+) · Finance · Tasks
+    const handleSmartAdd = () => {
+      if (screen === "calendar") {
+        openModal("add-event", "Smart + opened New Event form");
+      } else if (screen === "tasks") {
+        openModal("add-task", "Smart + opened New Task form");
+      } else if (screen === "budget") {
+        if (budgetTab === "bills") {
+          openModal("add-bill", "Smart + opened Add Recurring Bill form");
+        } else {
+          openModal("add-transaction", "Smart + opened Add Transaction form");
+        }
+      } else {
+        openModal("quick-add", "Opened Quick Add shortcut menu");
+      }
+    };
+
     const bottomNavTabs: PhoneHotspot[] = [
       {
         id: "tab-home",
-        left: 0,
-        top: 91.5,
-        width: 25,
-        height: 8.5,
+        left: 3,
+        top: 89.5,
+        width: 18,
+        height: 9,
         label: "Home Tab",
         onClick: () => navigateTab("home", "Switched to Home tab"),
       },
       {
         id: "tab-calendar",
-        left: 25,
-        top: 91.5,
-        width: 25,
-        height: 8.5,
+        left: 21,
+        top: 89.5,
+        width: 18,
+        height: 9,
         label: "Calendar Tab",
         onClick: () => navigateTab("calendar", "Switched to Calendar tab"),
       },
       {
+        id: "tab-smart-add",
+        left: 41,
+        top: 89,
+        width: 18,
+        height: 9.5,
+        label: "Smart + Quick Add",
+        onClick: handleSmartAdd,
+      },
+      {
         id: "tab-budget",
-        left: 50,
-        top: 91.5,
-        width: 25,
-        height: 8.5,
+        left: 61,
+        top: 89.5,
+        width: 18,
+        height: 9,
         label: "Finance Tab",
         onClick: () => navigateTab("budget", "Switched to Finance tab"),
       },
       {
         id: "tab-tasks",
-        left: 75,
-        top: 91.5,
-        width: 25,
-        height: 8.5,
+        left: 79,
+        top: 89.5,
+        width: 18,
+        height: 9,
         label: "Tasks Tab",
         onClick: () => navigateTab("tasks", "Switched to Tasks tab"),
       },
@@ -655,62 +697,131 @@ export function InteractivePhonePrototype({
               openModal("settings", "Opened Settings from top-right gear"),
           },
           {
-            id: "home-savings-card",
+            id: "home-networth-card",
             left: 4,
-            top: 9,
+            top: 8,
             width: 92,
-            height: 11,
-            label: "Total Savings → Finance (Savings)",
+            height: 12,
+            label: "Total Net Worth → Finance (Savings)",
             onClick: () => {
               setBudgetTab("savings");
               navigateTab("budget", "Opened Finance → Savings & Accounts");
             },
           },
           {
+            id: "home-view-more-accounts",
+            left: 68,
+            top: 21,
+            width: 28,
+            height: 4.5,
+            label: "View more → Finance (Savings)",
+            onClick: () => {
+              setBudgetTab("savings");
+              navigateTab("budget", "Opened Finance → Savings & Accounts");
+            },
+          },
+          {
+            id: "home-account-cards",
+            left: 4,
+            top: 25.5,
+            width: 92,
+            height: 30,
+            label: "My Accounts → Account Detail",
+            onClick: () =>
+              openModal("account-detail", "Opened Account Detail from Home"),
+          },
+          {
             id: "home-budget-card",
             left: 4,
-            top: 21,
+            top: 57,
             width: 92,
-            height: 15,
-            label: "Budget Card → Finance (Transactions)",
+            height: 14,
+            label: "Monthly Budget → Finance (Transactions)",
             onClick: () => {
               setBudgetTab("transactions");
               navigateTab("budget", "Opened Finance → Transactions from Home");
             },
           },
           {
-            id: "home-view-calendar",
-            left: 68,
-            top: 37,
-            width: 28,
-            height: 4.5,
-            label: "Calendar →",
-            onClick: () =>
-              navigateTab("calendar", "Opened Calendar from Today's Schedule"),
-          },
-          {
-            id: "home-bills-see-all",
-            left: 76,
-            top: 61,
-            width: 20,
-            height: 4.5,
-            label: "Upcoming Bills → See All",
+            id: "home-summary-rows",
+            left: 4,
+            top: 72.5,
+            width: 92,
+            height: 16,
+            label: "Upcoming Payments · Schedule · Tasks",
             onClick: () => {
               setBudgetTab("bills");
               navigateTab("budget", "Opened Finance → Bills");
             },
           },
-          {
-            id: "home-tasks-link",
-            left: 78,
-            top: 83.5,
-            width: 18,
-            height: 4.5,
-            label: "Pending Tasks →",
-            onClick: () =>
-              navigateTab("tasks", "Opened Tasks from Pending Tasks"),
-          },
           ...bottomNavTabs,
+        ];
+
+      case "quick-add":
+        return [
+          {
+            id: "qa-backdrop",
+            left: 0,
+            top: 0,
+            width: 100,
+            height: 60,
+            label: "Dismiss Quick Add",
+            onClick: () => goBack("Closed Quick Add menu"),
+          },
+          {
+            id: "qa-expense",
+            left: 8,
+            top: 67,
+            width: 21,
+            height: 11,
+            label: "Expense",
+            onClick: () => openModal("add-transaction", "Opened Add Expense form"),
+          },
+          {
+            id: "qa-income",
+            left: 29,
+            top: 67,
+            width: 21,
+            height: 11,
+            label: "Income",
+            onClick: () => openModal("add-transaction", "Opened Add Income form"),
+          },
+          {
+            id: "qa-bill",
+            left: 8,
+            top: 78,
+            width: 21,
+            height: 11,
+            label: "Bill",
+            onClick: () => openModal("add-bill", "Opened Add Bill form"),
+          },
+          {
+            id: "qa-event",
+            left: 29,
+            top: 78,
+            width: 21,
+            height: 11,
+            label: "Event",
+            onClick: () => openModal("add-event", "Opened New Event form"),
+          },
+          {
+            id: "qa-task",
+            left: 50,
+            top: 78,
+            width: 21,
+            height: 11,
+            label: "Task",
+            onClick: () => openModal("add-task", "Opened New Task form"),
+          },
+          {
+            id: "qa-close-x",
+            left: 41,
+            top: 89,
+            width: 18,
+            height: 9.5,
+            label: "Close Quick Add (×)",
+            onClick: () => goBack("Closed Quick Add menu"),
+          },
         ];
 
       case "calendar":

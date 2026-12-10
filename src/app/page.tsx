@@ -34,7 +34,7 @@ const APP_SCREENSHOTS = [
   },
   {
     src: "/screenshots/02-agila-finance-accounts.webp",
-    alt: "Agila Finance & Accounts — Track net worth, Cash, banks, and e-wallets",
+    alt: "Agila Spending & Budgets — Track remaining balance, income, expenses, and categories",
   },
   {
     src: "/screenshots/03-agila-recurring-bills.webp",
