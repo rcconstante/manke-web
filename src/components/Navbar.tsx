@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { APP_NAME } from "@/lib/site";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#0F172A]/[0.06] bg-[#F8FCF9]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#0F172A]/[0.06] bg-[#FAF9F4]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/logo.png"
-            alt="Agila"
+            alt={APP_NAME}
             width={34}
             height={34}
             className="rounded-xl shadow-sm"
             priority
           />
           <span className="text-xl font-extrabold tracking-tight text-[#0F172A]">
-            Agila
+            {APP_NAME}
           </span>
         </Link>
 
@@ -26,7 +27,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/playground"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#16A34A] transition hover:text-[#15803D]"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#6E7833] transition hover:text-[#576026]"
             >
               <span>◆</span>
               Wireframe
@@ -44,9 +45,9 @@ export function Navbar() {
 
           <Link
             href="/#download"
-            className="rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#16A34A]"
+            className="rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6E7833]"
           >
-            Download Agila
+            Download {APP_NAME}
           </Link>
         </div>
       </div>

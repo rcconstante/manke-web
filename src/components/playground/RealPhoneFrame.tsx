@@ -113,12 +113,12 @@ export function RealPhoneFrame({
                       width: `${spot.width}%`,
                       height: `${spot.height}%`,
                     }}
-                    className={`group absolute cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:outline-none ${
+                    className={`group absolute cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#6E7833] focus-visible:outline-none ${
                       showHotspots
                         ? spot.subtle
                           ? "rounded-lg border border-dashed border-white/55 bg-white/5 hover:bg-white/15"
-                          : "rounded-xl border-[1.5px] border-[#16A34A]/80 bg-[#16A34A]/12 shadow-[0_0_0_1px_rgba(255,255,255,0.45)_inset] hover:bg-[#16A34A]/22 active:scale-[0.98]"
-                        : "rounded-lg bg-transparent hover:bg-[#16A34A]/8 active:bg-[#16A34A]/18"
+                          : "rounded-xl border-[1.5px] border-[#6E7833]/80 bg-[#6E7833]/12 shadow-[0_0_0_1px_rgba(255,255,255,0.45)_inset] hover:bg-[#6E7833]/22 active:scale-[0.98]"
+                        : "rounded-lg bg-transparent hover:bg-[#6E7833]/8 active:bg-[#6E7833]/18"
                     }`}
                   >
                     {showHotspots && !spot.subtle ? (
@@ -126,8 +126,8 @@ export function RealPhoneFrame({
                         className="pointer-events-none absolute top-1 right-1 flex h-2.5 w-2.5 items-center justify-center"
                         aria-hidden="true"
                       >
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16A34A] ring-1 ring-white" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#848F44] opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#6E7833] ring-1 ring-white" />
                       </span>
                     ) : null}
 

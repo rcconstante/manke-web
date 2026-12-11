@@ -45,8 +45,8 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   onboarding: {
     id: "onboarding",
     badge: "Onboarding",
-    title: "Welcome to Agila",
-    note: "Offline-first entry with zero forced account wall. Tap Get Started to enter the live Agila dashboard.",
+    title: "Welcome to Penny",
+    note: "Offline-first entry with zero forced account wall. Tap Get Started to enter the live Penny dashboard.",
     isModal: false,
     defaultBack: "home",
   },
@@ -102,7 +102,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "settings",
     badge: "Top-Right ⚙️ · Settings",
     title: "Settings Menu",
-    note: "Opened from the top-right ⚙️ gear next to the notification bell on Home (with a top-left back arrow to return Home). Manage Account, Appearance, Color Theme, Widgets, Currency, Notifications, Security, Backup & Export, Subscription, and About Agila.",
+    note: "Opened from the top-right ⚙️ gear next to the notification bell on Home (with a top-left back arrow to return Home). Manage Account, Appearance, Color Theme, Widgets, Currency, Notifications, Security, Backup & Export, Subscription, and About Penny.",
     isModal: false,
     defaultBack: "home",
   },
@@ -166,7 +166,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "account",
     badge: "Settings Sub-Screen",
     title: "Account & Cloud Sync",
-    note: "Manage profile, Agila VIP, promo code, and optional Cloud Backup & Sync. Tap Cloud Backup or Log In to open Sign In.",
+    note: "Manage profile, Penny VIP, promo code, and optional Cloud Backup & Sync. Tap Cloud Backup or Log In to open Sign In.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -182,7 +182,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "themes",
     badge: "Settings Sheet",
     title: "Appearance & Themes",
-    note: "System / Light / Dark mode plus curated Agila Green & accent color palettes. Tap Light, Dark, or Accent to preview live.",
+    note: "System / Light / Dark mode plus curated Penny Olive Green & accent color palettes. Tap Light, Dark, or Accent to preview live.",
     isModal: true,
     defaultBack: "settings",
   },
@@ -213,7 +213,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
   about: {
     id: "about",
     badge: "Settings Sub-Screen",
-    title: "About Agila",
+    title: "About Penny",
     note: "App version 1.0.0, website, Terms of Service, Privacy Policy, Open Source License, and store rating links. Tap < to go back.",
     isModal: true,
     defaultBack: "settings",
@@ -222,7 +222,7 @@ const SCREEN_META: Record<PrototypeScreenId, ScreenMeta> = {
     id: "signin",
     badge: "Cloud Sync Auth",
     title: "Sign In to Cloud Sync",
-    note: "Optional email & password authentication for backing up and syncing Agila data across devices. Tap < to return.",
+    note: "Optional email & password authentication for backing up and syncing Penny data across devices. Tap < to return.",
     isModal: true,
     defaultBack: "account",
   },
@@ -256,7 +256,7 @@ const QUICK_JUMP_SETTINGS: { id: PrototypeScreenId; label: string }[] = [
   { id: "widgets", label: "Widget Studio" },
   { id: "data-backup", label: "Data & Backup" },
   { id: "language", label: "Language" },
-  { id: "about", label: "About Agila" },
+  { id: "about", label: "About Penny" },
   { id: "signin", label: "Sign In" },
 ];
 
@@ -333,27 +333,27 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/00-onboarding.webp",
           label: "Welcome",
-          topBg: "#02632D",
-          darkStatusBar: true,
+          topBg: "#FAF8F3",
+          darkStatusBar: false,
         };
       case "home":
         return isDark
           ? {
               src: "/playground/01-home-dark.webp",
               label: "Home · Dark",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/01-home-light.webp",
               label: "Home · Light",
-              topBg: "#DCF5E5",
+              topBg: "#E6EED0",
             };
       case "quick-add":
         return {
           src: "/playground/01-home-quickadd.webp",
           label: "Home · Quick Add",
-          topBg: "#7B8C82",
+          topBg: "#878B7B",
           darkStatusBar: true,
         };
       case "calendar":
@@ -361,60 +361,60 @@ export function InteractivePhonePrototype({
           return {
             src: "/playground/02-calendar-month.webp",
             label: "Calendar · Month",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         return isDark
           ? {
               src: "/playground/02-calendar-dark.webp",
               label: "Calendar · Dark",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/02-calendar-week.webp",
               label: "Calendar · Week",
-              topBg: "#DCF5E5",
+              topBg: "#E6EED0",
             };
       case "budget":
         if (budgetTab === "transactions") {
           return {
             src: "/playground/03-budget-transactions.webp",
             label: "Finance · Transactions",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         if (budgetTab === "categories") {
           return {
             src: "/playground/03-budget-categories.webp",
             label: "Finance · Categories",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         if (budgetTab === "bills") {
           return {
             src: "/playground/03-budget-bills.webp",
             label: "Finance · Bills",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         return isDark
           ? {
               src: "/playground/03-budget-dark.webp",
               label: "Finance · Dark",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/03-finance-savings.webp",
               label: "Finance · Savings & Accounts",
-              topBg: "#DCF5E5",
+              topBg: "#E6EED0",
             };
       case "account-detail":
         return {
           src: "/playground/03-account-detail.webp",
           label: "Account Detail",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "tasks":
@@ -422,40 +422,40 @@ export function InteractivePhonePrototype({
           return {
             src: "/playground/05-tasks-tick1.webp",
             label: "Tasks · 1st Ticked",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         if (taskStep === 2) {
           return {
             src: "/playground/05-tasks-progress.webp",
             label: "Tasks · 25%+ Progress",
-            topBg: "#DCF5E5",
+            topBg: "#E6EED0",
           };
         }
         return isDark
           ? {
               src: "/playground/05-tasks-dark.webp",
               label: "Tasks · Dark",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/05-tasks-light.webp",
               label: "Tasks · 0%",
-              topBg: "#DCF5E5",
+              topBg: "#E6EED0",
             };
       case "settings":
         return isDark
           ? {
               src: "/playground/07-settings-dark.webp",
               label: "Settings · Dark",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/07-settings-light.webp",
               label: "Settings · Light",
-              topBg: "#DCF5E5",
+              topBg: "#E6EED0",
             };
       case "notifications":
         return {
@@ -467,21 +467,21 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/15-add-event.webp",
           label: "New Event Form",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "add-bill":
         return {
           src: "/playground/16-add-bill.webp",
           label: "Add Recurring Bill",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "add-transaction":
         return {
           src: "/playground/03-budget-add.webp",
           label: "Add Transaction",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "bill-detail":
@@ -500,7 +500,7 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/17-add-task.webp",
           label: "New Task Form",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "reports":
@@ -532,7 +532,7 @@ export function InteractivePhonePrototype({
           return {
             src: "/playground/10-themes-light.webp",
             label: "Themes · Light",
-            topBg: "#6B7E72",
+            topBg: "#7A7F6E",
             darkStatusBar: true,
           };
         }
@@ -540,13 +540,13 @@ export function InteractivePhonePrototype({
           ? {
               src: "/playground/10-themes-accent.webp",
               label: "Themes · Dark Accent",
-              topBg: "#0F2A1A",
+              topBg: "#1E2114",
               darkStatusBar: true,
             }
           : {
               src: "/playground/10-themes-dark.webp",
-              label: "Themes · Dark Agila Green",
-              topBg: "#0F2A1A",
+              label: "Themes · Dark Penny Olive Green",
+              topBg: "#1E2114",
               darkStatusBar: true,
             };
       case "widgets":
@@ -565,20 +565,20 @@ export function InteractivePhonePrototype({
         return {
           src: "/playground/18-language.webp",
           label: "Language",
-          topBg: "#6B7E72",
+          topBg: "#7A7F6E",
           darkStatusBar: true,
         };
       case "about":
         return {
           src: "/playground/19-about.webp",
-          label: "About Agila",
+          label: "About Penny",
           topBg: "#FFFFFF",
         };
       case "signin":
         return {
           src: "/playground/13-signin.webp",
           label: "Cloud Sync Sign In",
-          topBg: "#DCF5E5",
+          topBg: "#E6EED0",
         };
     }
   }, [
@@ -1124,7 +1124,7 @@ export function InteractivePhonePrototype({
           { id: "widgets", label: "Widgets", top: 34.5, height: 7 },
           { id: "appearance", label: "Currency & Notifications", top: 43, height: 13.5 },
           { id: "data-backup", label: "Security & Backup", top: 58, height: 13.5 },
-          { id: "about", label: "About Agila", top: 73, height: 16 },
+          { id: "about", label: "About Penny", top: 73, height: 16 },
         ];
         return [
           {
@@ -1377,7 +1377,7 @@ export function InteractivePhonePrototype({
             onClick: () => {
               setThemeAccent("green");
               onAppearanceChange("light");
-              setLastFeedback("Applied Light Mode + Agila Green");
+              setLastFeedback("Applied Light Mode + Penny Olive Green");
             },
           },
           {
@@ -1386,23 +1386,23 @@ export function InteractivePhonePrototype({
             top: 51,
             width: 29,
             height: 6.5,
-            label: "Dark Appearance (Agila Green)",
+            label: "Dark Appearance (Penny Olive Green)",
             onClick: () => {
               setThemeAccent("green");
               onAppearanceChange("dark");
-              setLastFeedback("Applied Dark Mode + Agila Green");
+              setLastFeedback("Applied Dark Mode + Penny Olive Green");
             },
           },
           {
-            id: "themes-agila-green",
+            id: "themes-penny-olive",
             left: 5,
             top: 62,
             width: 90,
             height: 7,
-            label: "Accent: Agila Green",
+            label: "Accent: Penny Olive Green",
             onClick: () => {
               setThemeAccent("green");
-              setLastFeedback("Selected Agila Green accent");
+              setLastFeedback("Selected Penny Olive Green accent");
             },
           },
           {
@@ -1478,11 +1478,11 @@ export function InteractivePhonePrototype({
         {/* Left / Center: Live Interactive Phone Simulator */}
         <div className="flex flex-col items-center lg:col-span-5">
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-[64px] bg-gradient-to-tr from-[#22C55E]/18 via-[#16A34A]/10 to-transparent blur-2xl" />
+            <div className="pointer-events-none absolute -inset-6 rounded-[64px] bg-gradient-to-tr from-[#848F44]/18 via-[#6E7833]/10 to-transparent blur-2xl" />
             <div className="relative">
               <RealPhoneFrame
                 capture={capture}
-                alt={`Interactive Agila ${meta.title} (${capture.label})`}
+                alt={`Interactive Penny ${meta.title} (${capture.label})`}
                 size="prototype"
                 priority
                 hotspots={hotspots}
@@ -1492,8 +1492,8 @@ export function InteractivePhonePrototype({
           </div>
 
           {/* Live feedback caption underneath phone */}
-          <div className="mt-4 flex max-w-[350px] items-center gap-2 rounded-full border border-[#BBF0CF] bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-slate-600 shadow-xs">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" />
+          <div className="mt-4 flex max-w-[350px] items-center gap-2 rounded-full border border-[#D8E3B9] bg-white px-3.5 py-1.5 text-[11.5px] font-medium text-slate-600 shadow-xs">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#6E7833]" />
             <span className="truncate">{lastFeedback}</span>
           </div>
         </div>
@@ -1505,7 +1505,7 @@ export function InteractivePhonePrototype({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#E8F8EE] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                  <span className="inline-flex items-center rounded-full bg-[#F2F6E4] px-2.5 py-0.5 text-[11px] font-bold text-[#576026]">
                     {meta.badge}
                   </span>
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-slate-500">
@@ -1524,7 +1524,7 @@ export function InteractivePhonePrototype({
                 <button
                   type="button"
                   onClick={() => goBack()}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#16A34A] hover:bg-[#E8F8EE] hover:text-[#15803D]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#6E7833] hover:bg-[#F2F6E4] hover:text-[#576026]"
                 >
                   ← Back
                 </button>
@@ -1538,13 +1538,13 @@ export function InteractivePhonePrototype({
                 onClick={() => setShowHotspots((v) => !v)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                   showHotspots
-                    ? "border-[#16A34A] bg-[#E8F8EE] text-[#15803D]"
+                    ? "border-[#6E7833] bg-[#F2F6E4] text-[#576026]"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    showHotspots ? "bg-[#16A34A]" : "bg-slate-300"
+                    showHotspots ? "bg-[#6E7833]" : "bg-slate-300"
                   }`}
                 />
                 Show Touch Hotspots: {showHotspots ? "ON" : "OFF"}
@@ -1574,7 +1574,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-lg px-3 py-1.5 transition ${
                     appearance === "dark"
-                      ? "bg-[#0F2A1A] text-white shadow-xs"
+                      ? "bg-[#1E2114] text-white shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -1585,7 +1585,7 @@ export function InteractivePhonePrototype({
 
             {/* Contextual Live State Switcher for Multi-Capture Screens */}
             {screen === "calendar" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Calendar View:
                 </span>
@@ -1599,8 +1599,8 @@ export function InteractivePhonePrototype({
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-bold capitalize transition ${
                       calendarView === v
-                        ? "bg-[#16A34A] text-white"
-                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#15803D]"
+                        ? "bg-[#6E7833] text-white"
+                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#576026]"
                     }`}
                   >
                     {v}
@@ -1610,7 +1610,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "budget" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Finance Segment:
                 </span>
@@ -1635,8 +1635,8 @@ export function InteractivePhonePrototype({
                     className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                       budgetTab === seg.id &&
                       !(seg.id === "savings" && appearance === "dark")
-                        ? "bg-[#16A34A] text-white"
-                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#15803D]"
+                        ? "bg-[#6E7833] text-white"
+                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#576026]"
                     }`}
                   >
                     {seg.label}
@@ -1647,7 +1647,7 @@ export function InteractivePhonePrototype({
                   onClick={() =>
                     openModal("account-detail", "Opened Account Detail sheet")
                   }
-                  className="rounded-full border border-[#BBF0CF] bg-[#E8F8EE] px-3 py-1 text-xs font-bold text-[#15803D] transition hover:bg-[#DCF5E5]"
+                  className="rounded-full border border-[#D8E3B9] bg-[#F2F6E4] px-3 py-1 text-xs font-bold text-[#576026] transition hover:bg-[#E6EED0]"
                 >
                   Open Account Detail →
                 </button>
@@ -1655,7 +1655,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "bill-detail" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Payment State:
                 </span>
@@ -1667,7 +1667,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     !billPaid
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1681,7 +1681,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     billPaid
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1691,7 +1691,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "tasks" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Checklist Progress:
                 </span>
@@ -1709,7 +1709,7 @@ export function InteractivePhonePrototype({
                     }}
                     className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                       taskStep === item.step
-                        ? "bg-[#16A34A] text-white"
+                        ? "bg-[#6E7833] text-white"
                         : "bg-white text-slate-600 ring-1 ring-slate-200"
                     }`}
                   >
@@ -1720,7 +1720,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "reports" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Scroll Position:
                 </span>
@@ -1732,7 +1732,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     !reportsBottom
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1746,7 +1746,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     reportsBottom
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1756,7 +1756,7 @@ export function InteractivePhonePrototype({
             )}
 
             {screen === "themes" && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#F8FCF9] px-3.5 py-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF9F4] px-3.5 py-2.5">
                 <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                   Theme Preview:
                 </span>
@@ -1765,11 +1765,11 @@ export function InteractivePhonePrototype({
                   onClick={() => {
                     setThemeAccent("green");
                     onAppearanceChange("light");
-                    setLastFeedback("Theme: Light (Agila Green)");
+                    setLastFeedback("Theme: Light (Penny Olive Green)");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     appearance === "light"
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1780,15 +1780,15 @@ export function InteractivePhonePrototype({
                   onClick={() => {
                     setThemeAccent("green");
                     onAppearanceChange("dark");
-                    setLastFeedback("Theme: Dark · Agila Green");
+                    setLastFeedback("Theme: Dark · Penny Olive Green");
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     appearance === "dark" && themeAccent === "green"
-                      ? "bg-[#16A34A] text-white"
+                      ? "bg-[#6E7833] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
-                  Dark · Agila Green
+                  Dark · Penny Olive Green
                 </button>
                 <button
                   type="button"
@@ -1799,7 +1799,7 @@ export function InteractivePhonePrototype({
                   }}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     appearance === "dark" && themeAccent === "accent"
-                      ? "bg-[#02632D] text-white"
+                      ? "bg-[#444B1B] text-white"
                       : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}
                 >
@@ -1836,8 +1836,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
+                            ? "bg-gradient-to-r from-[#848F44] via-[#6E7833] to-[#576026] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#D8E3B9] hover:bg-[#F2F6E4] hover:text-[#576026]"
                         }`}
                       >
                         {item.label}
@@ -1862,8 +1862,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
+                            ? "bg-gradient-to-r from-[#848F44] via-[#6E7833] to-[#576026] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#D8E3B9] hover:bg-[#F2F6E4] hover:text-[#576026]"
                         }`}
                       >
                         {item.label}
@@ -1888,8 +1888,8 @@ export function InteractivePhonePrototype({
                         onClick={() => quickJump(item.id)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                           active
-                            ? "bg-gradient-to-r from-[#22C55E] via-[#16A34A] to-[#15803D] text-white shadow-xs"
-                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#BBF0CF] hover:bg-[#E8F8EE] hover:text-[#15803D]"
+                            ? "bg-gradient-to-r from-[#848F44] via-[#6E7833] to-[#576026] text-white shadow-xs"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#D8E3B9] hover:bg-[#F2F6E4] hover:text-[#576026]"
                         }`}
                       >
                         {item.label}

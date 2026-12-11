@@ -17,24 +17,32 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: APP_NAME,
   title: {
-    default: "Agila — Your all-in-one life & finance app",
-    template: "%s | Agila",
+    default: `${APP_NAME} — Your all-in-one life & finance app`,
+    template: `%s | ${APP_NAME}`,
   },
   description:
-    "Track net worth, Cash, banks, e-wallets, budgets, recurring bills, schedules, and daily tasks in one calm mobile app — works offline first, with optional cloud sync.",
+    "Penny helps you track net worth, Cash, banks, e-wallets, budgets, recurring bills, schedules, and daily tasks in one calm mobile app — offline first, with optional cloud sync.",
   icons: {
     icon: "/favicon.png",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Agila — Your all-in-one life & finance app",
+    title: `${APP_NAME} — Your all-in-one life & finance app`,
     description:
-      "Track net worth, accounts, budgets, recurring bills, schedules, and daily tasks in one calm mobile app.",
+      "Penny helps you track net worth, accounts, budgets, recurring bills, schedules, and daily tasks in one calm mobile app.",
     url: SITE_URL,
     siteName: APP_NAME,
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Agila Logo" }],
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: `${APP_NAME} Logo` }],
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${APP_NAME} — Your all-in-one life & finance app`,
+    description:
+      "Track net worth, accounts, budgets, recurring bills, schedules, and daily tasks in one calm mobile app.",
+    images: ["/logo.png"],
   },
 };
 
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FCF9] text-[#0F172A]">
+      <body className="min-h-full flex flex-col bg-[#FAF9F4] text-[#0F172A]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

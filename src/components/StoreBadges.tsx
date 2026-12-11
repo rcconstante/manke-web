@@ -50,8 +50,8 @@ export function StoreBadges({
   const isSm = size === "sm";
   const badgeClasses =
     tone === "footer"
-      ? "border border-white/15 bg-black/75 text-white hover:border-[#22C55E]/40 hover:bg-[#02632D]/45"
-      : "border border-black/10 bg-[#0F172A] text-white shadow-sm hover:-translate-y-0.5 hover:bg-[#02632D] hover:shadow-md";
+      ? "border border-white/15 bg-black/75 text-white hover:border-[#9DA85B]/50 hover:bg-[#576026]/55"
+      : "border border-black/10 bg-[#0F172A] text-white shadow-sm hover:-translate-y-0.5 hover:bg-[#576026] hover:shadow-md";
 
   const padClasses = isSm ? "px-3.5 py-2 gap-2" : "px-4 py-2.5 gap-2.5";
   const iconClasses = isSm ? "h-5 w-5" : "h-6 w-6";

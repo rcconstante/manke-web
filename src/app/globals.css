@@ -1,34 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --agila-primary: #16a34a;
-  --agila-primary-vibrant: #22c55e;
-  --agila-primary-dark: #15803d;
-  --agila-forest: #02632d;
-  --agila-tint-soft: #e8f8ee;
-  --agila-backdrop: #dcf5e5;
-  --agila-green-border: #bbf0cf;
-  --agila-surface: #f8fcf9;
-  --agila-card: #ffffff;
-  --agila-ink: #0f172a;
-  --agila-ink-muted: #475569;
-  --agila-border: #e2e8f0;
-  --agila-footer-bg: #091811;
+  --penny-primary: #6e7833;
+  --penny-primary-vibrant: #848F44;
+  --penny-primary-dark: #576026;
+  --penny-forest: #444b1b;
+  --penny-tint-soft: #f2f6e4;
+  --penny-backdrop: #e6eed0;
+  --penny-green-border: #d8e3b9;
+  --penny-cream: #faf8f3;
+  --penny-surface: #faf9f4;
+  --penny-card: #ffffff;
+  --penny-ink: #0f172a;
+  --penny-ink-muted: #475569;
+  --penny-border: #e2e8f0;
+  --penny-footer-bg: #181a10;
 }
 
 @theme inline {
-  --color-background: var(--agila-surface);
-  --color-foreground: var(--agila-ink);
-  --color-agila-primary: var(--agila-primary);
-  --color-agila-vibrant: var(--agila-primary-vibrant);
-  --color-agila-dark: var(--agila-primary-dark);
-  --color-agila-forest: var(--agila-forest);
-  --color-agila-tint: var(--agila-tint-soft);
-  --color-agila-backdrop: var(--agila-backdrop);
-  --color-agila-green-border: var(--agila-green-border);
-  --color-agila-border: var(--agila-border);
-  --color-agila-ink: var(--agila-ink);
-  --color-agila-muted: var(--agila-ink-muted);
+  --color-background: var(--penny-surface);
+  --color-foreground: var(--penny-ink);
+  --color-penny-primary: var(--penny-primary);
+  --color-penny-vibrant: var(--penny-primary-vibrant);
+  --color-penny-dark: var(--penny-primary-dark);
+  --color-penny-forest: var(--penny-forest);
+  --color-penny-tint: var(--penny-tint-soft);
+  --color-penny-backdrop: var(--penny-backdrop);
+  --color-penny-green-border: var(--penny-green-border);
+  --color-penny-cream: var(--penny-cream);
+  --color-penny-border: var(--penny-border);
+  --color-penny-ink: var(--penny-ink);
+  --color-penny-muted: var(--penny-ink-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -38,8 +40,8 @@ html {
 }
 
 body {
-  background: var(--agila-surface);
-  color: var(--agila-ink);
+  background: var(--penny-surface);
+  color: var(--penny-ink);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 

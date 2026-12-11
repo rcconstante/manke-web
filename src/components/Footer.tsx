@@ -1,30 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { APP_NAME, SUPPORT_EMAIL } from "@/lib/site";
 import { StoreBadges } from "./StoreBadges";
 
 export function Footer() {
   return (
-    <footer className="bg-[#091811] text-white">
+    <footer className="bg-[#181A10] text-white">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-2.5">
               <Image
                 src="/logo.png"
-                alt="Agila"
+                alt={APP_NAME}
                 width={32}
                 height={32}
                 className="rounded-xl"
               />
               <span className="text-lg font-extrabold tracking-tight text-white">
-                Agila
+                {APP_NAME}
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-[#94A3B8]">
-              Your all-in-one life &amp; finance app. Track net worth, Cash,
-              banks, e-wallets, budgets, recurring bills, schedules, and daily
-              tasks — offline first, with optional cloud sync.
+              {APP_NAME} is your all-in-one life &amp; finance app. Track net
+              worth, Cash, banks, e-wallets, budgets, recurring bills,
+              schedules, and daily tasks — offline first, with optional cloud
+              sync via Google, Apple, or email sign-in.
             </p>
             <div className="mt-6">
               <StoreBadges size="sm" tone="footer" />
@@ -33,7 +34,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-12">
             <div>
-              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#64748B] uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
                 Product
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-[#CBD5E1]">
@@ -72,7 +73,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#64748B] uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
                 Support
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-[#CBD5E1]">
@@ -101,7 +102,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#64748B] uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#94A3B8] uppercase">
                 Legal
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-[#CBD5E1]">
@@ -130,8 +131,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#64748B] sm:flex-row">
-          <p>© 2026 Agila. All rights reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#94A3B8] sm:flex-row">
+          <p>© 2026 {APP_NAME}. All rights reserved.</p>
           <p>Plan · Track · Spend</p>
         </div>
       </div>

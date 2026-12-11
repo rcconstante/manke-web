@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./public/logo.png" alt="Agila Logo" width="110" />
+  <img src="./public/logo.png" alt="Penny Logo" width="110" />
 </p>
 
-<h1 align="center">Agila Web</h1>
+<h1 align="center">Penny Web</h1>
 
 <p align="center">
-  Official landing page, interactive wireframe &amp; screen playground, support center, and legal portal for <strong>Agila</strong>.
+  Official landing page, interactive wireframe &amp; screen playground, support center, and legal portal for <strong>Penny</strong>.
 </p>
 
 ---
